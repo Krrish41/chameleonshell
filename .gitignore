@@ -1,0 +1,68 @@
+# Only what the engine, the site and the benchmark need is published.
+
+# Notes: README.md and DOCUMENTATION.md, named at the end, are the only ones
+*.md
+
+# Pictures, recordings, documents, archives
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.avif
+*.bmp
+*.ico
+*.tif
+*.tiff
+*.mp4
+*.mov
+*.webm
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.tex
+*.bib
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bundle
+
+# Keys, and every hidden file or folder (.env, .venv, editors)
+*.key
+*.pem
+.*
+
+# Made while running
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.bak
+node_modules/
+Thumbs.db
+Desktop.ini
+
+# At the top only these. Everything else there stays out (data/, _site/, venv/),
+# so a new file or folder at the top has to be added here.
+/*
+!/.github/
+!/.dockerignore
+!/.gitattributes
+!/.gitignore
+!/backend/
+!/benchmarks/
+!/frontend/
+!/pages/
+!/scripts/
+!/Dockerfile
+!/docker-compose.yml
+!/Makefile
+!/LICENSE
+!/README.md
+!/DOCUMENTATION.md

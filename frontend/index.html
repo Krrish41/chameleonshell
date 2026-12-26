@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChameleonShell // Autonomous Cloud Deception & Active Threat Defense</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <meta name="description" content="ChameleonShell is an autonomous cloud deception engine that pairs a persistent virtual host with an optional language model, maps every command to MITRE ATT&CK and writes firewall rules for Snort 3, ModSecurity, nftables and iptables.">
+</head>
+<body>
+  <!-- Navigation bar -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="/" class="brand-wrapper" aria-label="ChameleonShell Homepage">
+        <img src="/assets/favicon.svg" alt="" class="brand-icon">
+        <span class="brand-title">CHAMELEONSHELL</span>
+        <span class="nav-status-dot"></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link active">Platform</a></li>
+          <li><a href="/lab" class="nav-link">Live Lab</a></li>
+          <li><a href="/architecture" class="nav-link">Architecture</a></li>
+          <li><a href="/benchmarks" class="nav-link">Benchmarks</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation drawer on small screens -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <a href="/" class="nav-link active">Platform</a>
+    <a href="/lab" class="nav-link">Live Lab</a>
+    <a href="/architecture" class="nav-link">Architecture</a>
+    <a href="/benchmarks" class="nav-link">Benchmarks</a>
+  </div>
+
+  <div class="structural-grid" aria-hidden="true"></div>
+
+  <main role="main">
+    <!-- Ticker with the measured results -->
+    <div class="telemetry-ticker-bar" aria-label="Measured results">
+      <div class="ticker-label">
+        <span class="ticker-pulse-dot"></span>
+        <span>MEASURED RESULTS</span>
+      </div>
+      <div class="ticker-track-wrapper">
+        <div class="ticker-track" id="telemetry-ticker-track">
+          <span class="ticker-item"><span class="ticker-ip">CONSISTENCY</span> <span class="ticker-tag fast">ENGINE</span> <span class="ticker-lat" data-metric="consistency.engine">49 of 49</span> probes answered like a real host &middot; Cowrie <code data-metric="consistency.cowrie">34 of 49</code></span>
+          <span class="ticker-item"><span class="ticker-ip">CAMPAIGNS</span> <span class="ticker-tag threat">REPLAY</span> <span class="ticker-lat" data-metric="campaigns.engine">6 of 6</span> attack scripts reach their end &middot; Cowrie <code data-metric="campaigns.cowrie">0 of 6</code></span>
+          <span class="ticker-item"><span class="ticker-ip">SSH</span> <span class="ticker-tag fast">ROUND TRIP</span> median <span class="ticker-lat" data-metric="roundtrip.engine">1.7 ms</span> &middot; real Ubuntu <code data-metric="roundtrip.ubuntu">1.2 ms</code></span>
+          <span class="ticker-item"><span class="ticker-ip">ATT&amp;CK</span> <span class="ticker-tag canary">HELD-OUT SCRIPTS</span> <span class="ticker-lat" data-metric="held_out.technique">74.9%</span> of <code data-metric="held_out.scripts">191</code> unseen attack scripts get the right technique</span>
+          <span class="ticker-item"><span class="ticker-ip">RULES</span> <span class="ticker-tag fast">REAL PARSERS</span> Snort 3 <span class="ticker-lat" data-metric="rules.snort">25 accepted</span> &middot; ModSecurity <code data-metric="rules.modsecurity">30 accepted</code> &middot; nftables <code data-metric="rules.nftables">15 accepted</code></span>
+        </div>
+      </div>
+      <div class="ticker-action">
+        <button class="ticker-toggle-btn" id="ticker-toggle-btn" title="Toggle Ticker Pause">[PAUSE]</button>
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-left-col">
+          <div class="hero-meta-pill">
+            CHAMELEONSHELL 3.0 // CLOUD DECEPTION AND ACTIVE DEFENSE
+          </div>
+          <h1 class="hero-title">
+            ADAPTIVE CLOUD <span class="highlight-volt">DECEPTION</span> ENGINE.
+          </h1>
+          <p class="hero-desc">
+            An SSH honeypot that remembers. Every command runs against one virtual host whose files, processes, users and clocks stay consistent, and only commands that the engine does not know go to a language model. Each step is mapped to MITRE ATT&amp;CK and turned into firewall rules.
+          </p>
+          <div class="hero-cta-group">
+            <a href="/lab" class="btn-primary">OPEN LIVE LAB</a>
+            <a href="/architecture" class="btn-secondary">EXPLORE ARCHITECTURE</a>
+          </div>
+          <div class="hero-telemetry-row">
+            <div class="telemetry-chip">
+              <div class="telemetry-chip-val volt" data-metric="consistency.engine" data-count-up>49 of 49</div>
+              <div class="telemetry-chip-label">Probes Answered Like a Real Host</div>
+            </div>
+            <div class="telemetry-chip">
+              <div class="telemetry-chip-val emerald" data-metric="roundtrip.engine" data-count-up>1.7 ms</div>
+              <div class="telemetry-chip-label">Median SSH Round Trip</div>
+            </div>
+            <div class="telemetry-chip">
+              <div class="telemetry-chip-val" data-metric="held_out.technique" data-count-up>74.9%</div>
+              <div class="telemetry-chip-label">ATT&amp;CK Technique, Unseen Scripts</div>
+            </div>
+          </div>
+
+          <!-- Command line -->
+          <div class="hero-cmd-sandbox">
+            <div class="hero-cmd-sandbox-header">
+              <span>// TYPE A COMMAND ON THE VIRTUAL HOST</span>
+              <span class="highlight-volt">THE ANSWER COMES FROM THE ENGINE</span>
+            </div>
+            <div class="hero-cmd-input-row">
+              <span class="hero-cmd-prompt">ubuntu@ip-172-31-18-42:~$</span>
+              <input type="text" id="hero-cmd-input" class="hero-cmd-field" placeholder="uname -a, ps aux, cat /etc/passwd ..." aria-label="Command for the virtual host" autocomplete="off" spellcheck="false">
+              <button id="hero-cmd-fire-btn" class="hero-cmd-fire-btn">EXECUTE [ENTER]</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D core -->
+        <div class="hero-right-col">
+          <div class="webgl-hero-container crosshair" id="hero-canvas-container">
+            <div class="canvas-header-hud">
+              <div class="hud-brand-status">
+                <span class="nav-status-dot"></span>
+                <span>CORE RUNTIME // VIRTUAL STATE TREE</span>
+              </div>
+              <div class="hud-mode-controls">
+                <button class="hud-mode-btn active" data-mode="shield">SHIELD</button>
+                <button class="hud-mode-btn" data-mode="radar">RADAR</button>
+                <button class="hud-mode-btn" data-mode="canary">CANARY</button>
+              </div>
+            </div>
+
+            <div class="canvas-overlay-hud">
+              <div class="hud-stat-cluster">
+                <span id="core-status-text">CORE: SHIELD</span>
+                <span id="core-entropy-text">INODES: <span data-metric="inodes">749</span> &middot; TECHNIQUES: <span data-metric="techniques">163</span></span>
+              </div>
+              <div class="hud-actions-cluster">
+                <button class="hud-probe-btn" id="hud-probe-btn" title="Send a probe to the virtual host">
+                  <span class="probe-dot"></span> INJECT PROBE
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-quick-probes">
+            <span class="quick-probes-label">// ONE-CLICK PROBES:</span>
+            <div class="quick-probe-chips">
+              <button class="probe-chip" data-cmd="curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/">[01. AWS IMDS]</button>
+              <button class="probe-chip" data-cmd="cat /etc/shadow">[02. /etc/shadow]</button>
+              <button class="probe-chip" data-cmd="find / -perm -4000 2>/dev/null">[03. SUID Root]</button>
+              <button class="probe-chip" data-cmd="uname -a &amp;&amp; uptime">[04. Kernel, Uptime]</button>
+            </div>
+          </div>
+
+          <!-- Result of a probe -->
+          <div class="probe-result-drawer" id="probe-result-drawer">
+            <div class="drawer-header">
+              <div class="drawer-title-group">
+                <span class="drawer-badge fast" id="drawer-path-badge">READY</span>
+                <span id="drawer-cmd-badge" style="color: var(--text-primary); font-weight: 700;">uname -a</span>
+              </div>
+              <button class="drawer-dismiss-btn" id="drawer-dismiss-btn">[DISMISS &times;]</button>
+            </div>
+            <pre class="drawer-output-box" id="drawer-output-box"></pre>
+            <div class="drawer-meta-grid">
+              <div class="drawer-meta-card">
+                <span class="drawer-meta-lbl">MITRE ATT&amp;CK MAPPING</span>
+                <div id="drawer-mitre-val" style="color: var(--accent-volt); font-weight: 700;"></div>
+              </div>
+              <div class="drawer-meta-card">
+                <span class="drawer-meta-lbl">A STATIC TABLE ANSWERS</span>
+                <div id="drawer-comp-val" style="color: var(--text-secondary);"></div>
+              </div>
+            </div>
+            <div class="drawer-rule-box">
+              <span class="drawer-meta-lbl">FIREWALL RULE FOR THIS COMMAND</span>
+              <code id="drawer-rule-code" style="color: var(--accent-emerald); font-size: 0.6875rem; word-break: break-all; display: block; margin-top: 4px;"></code>
+              <button class="drawer-copy-btn" id="drawer-copy-btn">[COPY RULE]</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Three ways to build a decoy -->
+    <section class="section" id="trilemma">
+      <div class="container">
+        <span class="section-tag">Three Ways to Build a Decoy</span>
+        <h2 class="section-heading">Breaking the Honeypot Trilemma</h2>
+        <p class="section-subheading">
+          Fast, consistent, or able to answer anything: a decoy usually gets two of the three. A static emulator is fast but shallow, a language model answers everything but slowly and without memory. ChameleonShell keeps the state outside the model.
+        </p>
+
+        <div class="trilemma-grid">
+          <!-- Cowrie -->
+          <div class="trilemma-card crosshair">
+            <div>
+              <span class="trilemma-badge slate">EMULATED COMMANDS</span>
+              <h3 class="trilemma-title">Static Decoys (Cowrie)</h3>
+              <p class="trilemma-desc">
+                A stored file system and a set of emulated commands. It keeps downloads and simple files, but jobs, archives, new users and cloud services show the difference to a real host.
+              </p>
+            </div>
+            <div class="trilemma-stat-box">
+              <span class="trilemma-stat-val" data-metric="depth.cowrie">5.5 steps</span>
+              <span class="trilemma-stat-lbl">Mean Depth of <span data-metric="steps.mean">16 steps</span></span>
+            </div>
+          </div>
+
+          <!-- Language model shells -->
+          <div class="trilemma-card crosshair">
+            <div>
+              <span class="trilemma-badge crimson">GENERATED ANSWERS</span>
+              <h3 class="trilemma-title">Language Model Shells</h3>
+              <p class="trilemma-desc">
+                Every command goes to a model that writes a plausible answer. The state lives in the text of the conversation, so files and clocks drift once a session gets long, and each answer takes as long as the model needs.
+              </p>
+            </div>
+            <div class="trilemma-stat-box">
+              <span class="trilemma-stat-val">Not measured</span>
+              <span class="trilemma-stat-lbl">No Such System in This Benchmark</span>
+            </div>
+          </div>
+
+          <!-- ChameleonShell -->
+          <div class="trilemma-card volt-accent crosshair">
+            <div>
+              <span class="trilemma-badge volt">CHAMELEONSHELL VST</span>
+              <h3 class="trilemma-title">Hybrid State-Tree Engine</h3>
+              <p class="trilemma-desc">
+                A shell interpreter executes commands against one state tree. Only a program that it does not know goes to the slow path, and what the model returns is a checked change of that same tree, never free text about it.
+              </p>
+            </div>
+            <div class="trilemma-stat-box">
+              <span class="trilemma-stat-val volt" data-metric="depth.engine">16.0 steps</span>
+              <span class="trilemma-stat-lbl">Mean Depth of <span data-metric="steps.mean">16 steps</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: One recorded session -->
+    <section class="section" id="preview">
+      <div class="container">
+        <span class="section-tag">Active Defense Pipeline</span>
+        <h2 class="section-heading">From Command to Firewall Rule</h2>
+        <p class="section-subheading">
+          Five commands of one session, recorded from the engine: what the intruder typed, how it was classified, how the risk score moved and which rule came out of it.
+        </p>
+
+        <div class="killchain-preview-card crosshair">
+          <div class="killchain-preview-header">
+            <div class="killchain-step-indicator" id="kc-indicator">STEP 1/5: RECONNAISSANCE</div>
+            <div class="killchain-stepper-controls">
+              <button class="kc-step-btn active" data-step="0">01</button>
+              <button class="kc-step-btn" data-step="1">02</button>
+              <button class="kc-step-btn" data-step="2">03</button>
+              <button class="kc-step-btn" data-step="3">04</button>
+              <button class="kc-step-btn" data-step="4">05</button>
+              <button class="kc-autoplay-btn" id="kc-autoplay-btn">[AUTOPLAY ATTACK]</button>
+            </div>
+          </div>
+
+          <div class="killchain-preview-body">
+            <div class="kc-preview-col">
+              <span class="kc-col-label">ATTACKER COMMAND SEQUENCE</span>
+              <pre class="kc-code-block" id="kc-cmd-display">uname -a &amp;&amp; cat /etc/os-release</pre>
+              <div class="kc-telemetry-badge" id="kc-exec-path">FAST PATH, EXIT CODE 0</div>
+            </div>
+
+            <div class="kc-preview-col">
+              <span class="kc-col-label">MITRE ATT&amp;CK ENTERPRISE V16</span>
+              <div class="kc-mitre-box">
+                <div class="kc-mitre-tactic" id="kc-tactic">TA0007: Discovery</div>
+                <div class="kc-mitre-tech" id="kc-tech">T1082: System Information Discovery</div>
+                <div class="kc-risk-meter">
+                  <span>RISK SCORE OF THE SESSION:</span>
+                  <strong class="highlight-volt" id="kc-risk-score"></strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="kc-preview-col">
+              <span class="kc-col-label">FIREWALL RULE</span>
+              <pre class="kc-code-block rules" id="kc-rule-display"></pre>
+              <div class="kc-telemetry-badge emerald">SNORT 3 / MODSECURITY / NFTABLES / IPTABLES</div>
+            </div>
+          </div>
+
+          <div class="killchain-preview-footer">
+            <span>THE LIVE LAB RUNS THE SAME ENGINE WITH YOUR OWN COMMANDS</span>
+            <div class="kc-action-cluster">
+              <button class="kc-copy-rule-btn" id="kc-copy-rule-btn">[COPY RULE]</button>
+              <a href="/lab" class="btn-primary" style="padding: 8px 18px; font-size: 0.75rem;">OPEN THE LIVE LAB &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Links to the other pages -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <span class="section-tag">Platform Specifications</span>
+        <h2 class="section-heading">Look Inside</h2>
+        <p class="section-subheading">
+          How the host keeps its state, how it was measured against Cowrie and a real Ubuntu server, and a terminal to try it.
+        </p>
+
+        <div class="capabilities-grid">
+          <a href="/architecture" class="deliverable-card crosshair">
+            <div>
+              <span class="deliverable-card-tag">[ENGINEERING BLUEPRINT]</span>
+              <h3 class="deliverable-card-title">Tri-Tier Architecture</h3>
+              <p class="deliverable-card-desc">
+                The state tuple S<sub>t</sub>, the shell interpreter of the fast path, the checked slow path, and the way from a command to a rule.
+              </p>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt);">VIEW ARCHITECTURE &rarr;</span>
+          </a>
+
+          <a href="/benchmarks" class="deliverable-card crosshair">
+            <div>
+              <span class="deliverable-card-tag">[EMPIRICAL BENCHMARKS]</span>
+              <h3 class="deliverable-card-title">Measured Side by Side</h3>
+              <p class="deliverable-card-desc">
+                The same probes and six attack campaigns typed over SSH on ChameleonShell, Cowrie <span data-metric="cowrie.version">3.1.13</span> and a real Ubuntu 22.04 server.
+              </p>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt);">VIEW BENCHMARKS &rarr;</span>
+          </a>
+
+          <a href="/lab" class="deliverable-card crosshair">
+            <div>
+              <span class="deliverable-card-tag">[ACTIVE DEFENSE LAB]</span>
+              <h3 class="deliverable-card-title">Live Deception Environment</h3>
+              <p class="deliverable-card-desc">
+                Two terminals side by side, the file tree while it changes, the ATT&amp;CK matrix and the rules of every command.
+              </p>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt);">LAUNCH LIVE LAB &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-bottom-bar">
+      <span>&copy; 2026 ChameleonShell Security Systems</span>
+      <ul class="footer-nav">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/js/three.min.js"></script>
+  <script src="/js/engine.js"></script>
+  <script src="/js/webgl-chameleon-core.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

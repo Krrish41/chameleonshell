@@ -1,0 +1,2082 @@
+{
+ "procsub-cat": [
+  "one\ntwo\n",
+  "",
+  0
+ ],
+ "procsub-diff": [
+  "2c2\n< b\n---\n> c\ncode 1\n",
+  "",
+  0
+ ],
+ "procsub-while": [
+  "[x]\n[y y]\n2\n",
+  "",
+  0
+ ],
+ "procsub-bash": [
+  "hello from /dev/fd with arg1\n",
+  "",
+  0
+ ],
+ "procsub-source": [
+  "42\nf x\n",
+  "",
+  0
+ ],
+ "procsub-path": [
+  "/dev/fd/63 /dev/fd/62\n",
+  "",
+  0
+ ],
+ "procsub-tee": [
+  "data\n",
+  "",
+  0
+ ],
+ "procsub-stderr": [
+  "out\nE:err\n",
+  "",
+  0
+ ],
+ "procsub-quoted": [
+  "<(echo no)\n",
+  "",
+  0
+ ],
+ "procsub-nested": [
+  "deep\n",
+  "",
+  0
+ ],
+ "array-basic": [
+  "1 3 1 2 three four\n<1>\n<2>\n<three four>\n",
+  "",
+  0
+ ],
+ "array-slice": [
+  "b c d e d e a\n",
+  "",
+  0
+ ],
+ "array-keys": [
+  "0 1 2\n0=x\n1=y\n2=z\n",
+  "",
+  0
+ ],
+ "array-sparse": [
+  "2 5 two five 2\n",
+  "",
+  0
+ ],
+ "array-append": [
+  "1 2 3 four 4\n1x\n",
+  "",
+  0
+ ],
+ "array-negative": [
+  "3 1\n1 2 9\n",
+  "",
+  0
+ ],
+ "array-unset": [
+  "1 3 0 2\n[] 0\n",
+  "",
+  0
+ ],
+ "array-scalar-assign": [
+  "x 2 3\n",
+  "",
+  0
+ ],
+ "array-quoted-subscript": [
+  "q r q 0\n",
+  "",
+  0
+ ],
+ "array-ops": [
+  "foo bar f0o.txt bar.txt FOO.TXT BAR.TXT oo.txt bar.txt\n",
+  "",
+  0
+ ],
+ "array-star-ifs": [
+  "1,2,3\n1 2 3\n",
+  "",
+  0
+ ],
+ "array-multiline": [
+  "2 one\n",
+  "",
+  0
+ ],
+ "array-assoc": [
+  "1 2 2\n",
+  "",
+  0
+ ],
+ "array-assoc-literal": [
+  "c 3\nb 2\na 1\n",
+  "",
+  0
+ ],
+ "array-assoc-order": [
+  "i386 darwin x86_64 linux arm64 windows\n6 2 4 1 5 3\n",
+  "",
+  0
+ ],
+ "array-assoc-append": [
+  "10 2\nb\n",
+  "",
+  0
+ ],
+ "array-arith": [
+  "14 1 7 3\n1 7 3\n",
+  "",
+  0
+ ],
+ "array-declare-p": [
+  "declare -a a=([0]=\"1\" [1]=\"b c\")\ndeclare -A m=([k]=\"v\" )\ndeclare -- x=\"5\"\n",
+  "",
+  0
+ ],
+ "array-from-cmd": [
+  "3\n4\n",
+  "",
+  0
+ ],
+ "array-local": [
+  "3 x\n[][]\n",
+  "",
+  0
+ ],
+ "array-pass": [
+  "2\n3\n1\n0\n2\n",
+  "",
+  0
+ ],
+ "array-readonly": [
+  "b\n",
+  "",
+  0
+ ],
+ "array-index-brackets": [
+  "3 X 5\n",
+  "",
+  0
+ ],
+ "pipestatus": [
+  "1 0 1\n0\n",
+  "",
+  0
+ ],
+ "mapfile": [
+  "2 a b c\n1 2\n1\n2\n3\n",
+  "",
+  0
+ ],
+ "positional-slice": [
+  "two words three one three two words 3\nthree\n",
+  "",
+  0
+ ],
+ "shift-loop": [
+  "<one>\n<two words>\n<three>\n",
+  "",
+  0
+ ],
+ "set-positional": [
+  "x 3 x y z\n0\n",
+  "",
+  0
+ ],
+ "at-in-string": [
+  "(aone)\n(two words)\n(threeb)\n",
+  "",
+  0
+ ],
+ "substring": [
+  "cdef bcd ef bcde c def\n",
+  "",
+  0
+ ],
+ "replace": [
+  "_usr_local_bin /x/local/bin /usr/LocaL/bin U/local/bin /usr/local/B /usr/lcal/bin /sr/lcl/bn\n",
+  "",
+  0
+ ],
+ "replace-var": [
+  "a-b-c a+b+c\n",
+  "",
+  0
+ ],
+ "trim": [
+  "file.tar.gz /a/b /a/b/file.tar /a/b/file a/b/file.tar.gz gz /a/b/file.tar.gz /a/b\n",
+  "",
+  0
+ ],
+ "case-mod": [
+  "Hello World HELLO WORLD hello world heLLO WOrLd\n",
+  "",
+  0
+ ],
+ "defaults": [
+  "d d  d   a []\nset\n",
+  "",
+  0
+ ],
+ "default-quotes": [
+  "'a b' c d e  f g h\n",
+  "",
+  0
+ ],
+ "error-default": [
+  "",
+  "t.sh: line 1: nope: must be set\n",
+  1
+ ],
+ "indirect": [
+  "z\n2\n",
+  "",
+  0
+ ],
+ "prefix-names": [
+  "abc_1 abc_2 abc_1 abc_2\n",
+  "",
+  0
+ ],
+ "quote-op": [
+  "'it'\\''s a b' IT'S A B\n",
+  "",
+  0
+ ],
+ "length": [
+  "5 3 3\n3\n",
+  "",
+  0
+ ],
+ "ifs-read": [
+  "1|2|3,4\nifs[ \t\n]\n",
+  "",
+  0
+ ],
+ "ifs-colon-loop": [
+  "a:b\n[/a]\n[/b]\n[]\n[/c]\n",
+  "",
+  0
+ ],
+ "ifs-mixed": [
+  "4\n[a][b][][c]\n",
+  "",
+  0
+ ],
+ "read-basic": [
+  "[one][two three]\n",
+  "",
+  0
+ ],
+ "read-noeof": [
+  "abc 1\nl1\n",
+  "",
+  0
+ ],
+ "read-raw": [
+  "atb c\na\\tb\n",
+  "",
+  0
+ ],
+ "read-array": [
+  "3 z\n4 []\n",
+  "",
+  0
+ ],
+ "read-n": [
+  "abc de\n",
+  "",
+  0
+ ],
+ "read-delim": [
+  "a\nb\n<f 1>\n<f 2>\n",
+  "",
+  0
+ ],
+ "read-reply": [
+  "[  keep  ]\n",
+  "",
+  0
+ ],
+ "read-fd": [
+  "l1 l2\ncode 1\n",
+  "t.sh: line 1: 3: Bad file descriptor\n",
+  0
+ ],
+ "read-ifs-tail": [
+  "[1][2]\n[1][2:3:]\n[1]\n",
+  "",
+  0
+ ],
+ "read-passwd": [
+  "root 0 /root /bin/bash\n",
+  "",
+  0
+ ],
+ "temp-assign": [
+  "2\n1\n[]\n9\n1\n",
+  "",
+  0
+ ],
+ "temp-assign-env": [
+  "FOO=bar\nbar\n[]\n",
+  "",
+  0
+ ],
+ "temp-assign-func": [
+  "in 1\n0\n",
+  "",
+  0
+ ],
+ "export-child": [
+  "[][2]\n[]\n",
+  "",
+  0
+ ],
+ "trap-exit": [
+  "hi\nbye\n",
+  "",
+  0
+ ],
+ "trap-exit-code": [
+  "code 3\n",
+  "",
+  3
+ ],
+ "trap-list": [
+  "trap -- 'rm -f x' EXIT\ntrap -- '' SIGHUP\ntrap -- 'rm -f x' SIGINT\ntrap -- 'rm -f x' EXIT\n",
+  "",
+  0
+ ],
+ "trap-subshell": [
+  "in\ninner\nafter\nouter\n",
+  "",
+  0
+ ],
+ "trap-err": [
+  "failed: 1\nfailed: 2\nend\n",
+  "",
+  0
+ ],
+ "trap-bad": [
+  "1\n",
+  "t.sh: line 1: trap: FOO: invalid signal specification\n",
+  0
+ ],
+ "trap-signal": [
+  "got term\nnext\n",
+  "",
+  0
+ ],
+ "errexit": [
+  "a\n",
+  "",
+  1
+ ],
+ "errexit-conditions": [
+  "survived\n",
+  "",
+  1
+ ],
+ "errexit-function": [
+  "in\n",
+  "",
+  1
+ ],
+ "errexit-subshell": [
+  "r 3\nsub\n",
+  "",
+  4
+ ],
+ "errexit-pipe": [
+  "ok\n",
+  "",
+  1
+ ],
+ "pipefail": [
+  "1\n0\n5\n",
+  "",
+  0
+ ],
+ "nounset": [
+  "ok\n",
+  "t.sh: line 1: x: unbound variable\n",
+  1
+ ],
+ "euo": [
+  "start\n0\n",
+  "",
+  1
+ ],
+ "xtrace": [
+  "a b 1\n1\n2\ny\nquiet\n",
+  "+ x=1\n+ echo 'a b' 1\n+ for i in 1 2\n+ echo 1\n+ for i in 1 2\n+ echo 2\n+ '[' 1 = 1 ']'\n+ echo y\n+ set +x\n",
+  0
+ ],
+ "xtrace-more": [
+  "c\n",
+  "+ [[ '' == 1 ]]\n+ ((  1 + 1  ))\n++ echo in\n+ y=in\n+ case a in\n+ echo c\n+ cat\n",
+  0
+ ],
+ "set-o-list": [
+  "braceexpand    \ton\nerrexit        \ton\nhistory        \toff\nnounset        \ton\npipefail       \toff\nxtrace         \toff\nehuB\n",
+  "",
+  0
+ ],
+ "set-plus-o": [
+  "set +o allexport\nset -o braceexpand\nset +o emacs\n",
+  "",
+  0
+ ],
+ "noglob": [
+  "*.x\na.x b.x\n",
+  "",
+  0
+ ],
+ "noclobber": [
+  "1\n3\n",
+  "t.sh: line 1: f: cannot overwrite existing file\n",
+  0
+ ],
+ "shopt": [
+  "nullglob       \toff\n\nnullglob       \ton\n0\n*.none\n",
+  "",
+  0
+ ],
+ "shopt-dotglob": [
+  ".h t.sh v\nt.sh v\n",
+  "",
+  0
+ ],
+ "shopt-bad": [
+  "1\n",
+  "t.sh: line 1: shopt: nosuch: invalid shell option name\n",
+  0
+ ],
+ "local": [
+  "g 2\nf 3\n1\n",
+  "",
+  0
+ ],
+ "local-unset": [
+  "[unset]\n1\n",
+  "",
+  0
+ ],
+ "local-outside": [
+  "1 []\n",
+  "t.sh: line 1: local: can only be used in a function\n",
+  0
+ ],
+ "local-cmd-status": [
+  "0\n1\n",
+  "",
+  0
+ ],
+ "declare-func": [
+  "[][2]\n",
+  "",
+  0
+ ],
+ "declare-int": [
+  "8\n16\n17\n",
+  "",
+  0
+ ],
+ "readonly": [
+  "",
+  "t.sh: line 1: r: readonly variable\n",
+  1
+ ],
+ "exec-stdout": [
+  "",
+  "hidden\nls: cannot access '/nope': No such file or directory\n",
+  0
+ ],
+ "exec-both": [
+  "",
+  "",
+  0
+ ],
+ "exec-fd": [
+  "one\ntwo\n1\n",
+  "t.sh: line 1: 3: Bad file descriptor\n",
+  0
+ ],
+ "exec-save": [
+  "to-screen\nto-file\n",
+  "",
+  0
+ ],
+ "exec-subshell": [
+  "out\nin\n",
+  "",
+  0
+ ],
+ "exec-command": [
+  "replaced\n",
+  "",
+  0
+ ],
+ "swap-fds": [
+  "p:err\n",
+  "out\n",
+  0
+ ],
+ "bad-fd": [
+  "1\n",
+  "t.sh: line 1: 9: Bad file descriptor\n",
+  0
+ ],
+ "redirect-order": [
+  "2\n1\n",
+  "",
+  0
+ ],
+ "subst-stderr": [
+  "2\nls: cannot access '/nope': No such file or directory\n",
+  "",
+  0
+ ],
+ "subst-stdin": [
+  "got data\n[d2]\n",
+  "",
+  0
+ ],
+ "subst-file": [
+  "content\ncontent\n",
+  "",
+  0
+ ],
+ "subst-case": [
+  "2\n",
+  "",
+  0
+ ],
+ "subst-comment": [
+  "fine\n",
+  "",
+  0
+ ],
+ "subst-nested": [
+  "a  b deep\n",
+  "",
+  0
+ ],
+ "getopts": [
+  "1\n",
+  "",
+  0
+ ],
+ "getopts-args": [
+  "a none\nb val\nc none\n? none\nrest\n",
+  "t.sh: illegal option -- x\n",
+  0
+ ],
+ "getopts-silent": [
+  "? z\n: b\n",
+  "",
+  0
+ ],
+ "getopts-func": [
+  "n1\nn2\n",
+  "",
+  0
+ ],
+ "pushd": [
+  "/tmp /tmp/w\n/ /tmp /tmp/w\n/tmp /tmp/w\n/tmp /tmp/w\n/tmp/w\n1\n",
+  "t.sh: line 1: popd: directory stack empty\n",
+  0
+ ],
+ "pushd-quiet": [
+  "/etc\nw\n",
+  "",
+  0
+ ],
+ "rematch": [
+  "v1.22 1 22\n1 0\n",
+  "",
+  0
+ ],
+ "rematch-quoted": [
+  "y\nn\nm\n",
+  "",
+  0
+ ],
+ "test-double": [
+  "1\n2\n3\n4\n5\n6\n",
+  "",
+  0
+ ],
+ "test-double-arith": [
+  "y\nz\n",
+  "",
+  0
+ ],
+ "test-single": [
+  "a\nb\nc\n0\n1\n2\n",
+  "t.sh: line 1: [: a: unary operator expected\n",
+  0
+ ],
+ "test-integer": [
+  "2\n",
+  "t.sh: line 1: [: abc: integer expression expected\n",
+  0
+ ],
+ "class-glob": [
+  "a1 b2\ndig\nab\n",
+  "",
+  0
+ ],
+ "case-multi": [
+  "amd64\n386\narm\nother\n",
+  "",
+  0
+ ],
+ "case-fall": [
+  "1\n2\nx\ny\n",
+  "",
+  0
+ ],
+ "arith": [
+  "7 3 -3 1 1024 16 31 8 1 1 -6\n",
+  "",
+  0
+ ],
+ "arith-assign": [
+  "8\n9 9 8\n16\n1\n",
+  "",
+  0
+ ],
+ "arith-shortcircuit": [
+  "0\n0\n9 0\n",
+  "",
+  0
+ ],
+ "arith-error": [
+  "",
+  "t.sh: line 1: 1/0: division by 0 (error token is \"0\")\n",
+  1
+ ],
+ "arith-paren": [
+  "9\nin\n",
+  "",
+  0
+ ],
+ "arith-quotes": [
+  "6 51\n",
+  "",
+  0
+ ],
+ "cfor": [
+  "0 1 2 \n321\n",
+  "",
+  0
+ ],
+ "brace": [
+  "a1 a2 b1 b2 1 2 3 01 02 03 a b c 1 5 9 x xy {a,b} {a} 3 2 1\n",
+  "",
+  0
+ ],
+ "heredoc": [
+  "a 5 b $x\n$x `no`\ntab\n",
+  "",
+  0
+ ],
+ "herestring": [
+  "x y\nABC\n",
+  "",
+  0
+ ],
+ "heredoc-pipe": [
+  "2\n1\n",
+  "",
+  0
+ ],
+ "func-return": [
+  "3\na\n0\n",
+  "",
+  0
+ ],
+ "func-recursive": [
+  "120\n",
+  "",
+  0
+ ],
+ "func-args": [
+  "a 3\nb c\n",
+  "",
+  0
+ ],
+ "func-unset": [
+  "127\n",
+  "t.sh: line 1: f: command not found\n",
+  0
+ ],
+ "func-keyword": [
+  "kw\nkw2\n",
+  "",
+  0
+ ],
+ "funcname": [
+  "f\n",
+  "",
+  0
+ ],
+ "bash-source": [
+  "t.sh t.sh\n/tmp/w\n",
+  "",
+  0
+ ],
+ "not-found": [
+  "127\n",
+  "t.sh: line 1: nosuchcmd: command not found\n",
+  0
+ ],
+ "not-found-line": [
+  "a\n",
+  "t.sh: line 3: nosuchcmd: command not found\n",
+  127
+ ],
+ "not-found-c": [
+  "127\n",
+  "bash: line 1: nosuchcmd: command not found\n",
+  0
+ ],
+ "cd-error": [
+  "1\n",
+  "t.sh: line 1: cd: /nope: No such file or directory\n",
+  0
+ ],
+ "cd-error-c": [
+  "",
+  "bash: line 1: cd: /nope: No such file or directory\n",
+  1
+ ],
+ "perm-error": [
+  "126\n126\n127\n",
+  "t.sh: line 1: ./f: Permission denied\nt.sh: line 1: /tmp: Is a directory\nt.sh: line 1: ./none: No such file or directory\n",
+  0
+ ],
+ "redirect-error": [
+  "1\n1\n",
+  "t.sh: line 1: /nope/f: No such file or directory\nt.sh: line 1: /nope: No such file or directory\n",
+  0
+ ],
+ "syntax-error-late": [
+  "before\n",
+  "t.sh: line 3: syntax error: unexpected end of file\n",
+  2
+ ],
+ "syntax-error-token": [
+  "one\n",
+  "t.sh: line 2: syntax error near unexpected token `)'\nt.sh: line 2: `echo )'\n",
+  2
+ ],
+ "syntax-error-html": [
+  "",
+  "t.sh: line 1: syntax error near unexpected token `newline'\nt.sh: line 1: `<html>'\n",
+  2
+ ],
+ "syntax-error-c": [
+  "",
+  "bash: -c: line 1: syntax error near unexpected token `)'\nbash: -c: line 1: `echo )'\n",
+  2
+ ],
+ "syntax-error-quote": [
+  "",
+  "t.sh: line 1: unexpected EOF while looking for matching `\"'\nt.sh: line 2: syntax error: unexpected end of file\n",
+  2
+ ],
+ "unset-var": [
+  "[]\n0\n",
+  "",
+  0
+ ],
+ "eval-basic": [
+  "a b\nA B\n",
+  "",
+  0
+ ],
+ "printf-forms": [
+  "a-b\nc-\n00042|ab   |ff|10|x|%\na\tb\na\\ b\n007\n3.14\n",
+  "",
+  0
+ ],
+ "echo-escapes": [
+  "a\tbA\\101\nx\na\\tb\na\\n\n",
+  "",
+  0
+ ],
+ "sub-exit": [
+  "5\n6\n7\n",
+  "",
+  0
+ ],
+ "background-wait": [
+  "bg\ndone\n1\n",
+  "",
+  0
+ ],
+ "command-v": [
+  "/usr/bin/ls\n1\nbuiltin\nfile\ncd\n",
+  "",
+  0
+ ],
+ "hash-type": [
+  "cd is a shell builtin\nls is /usr/bin/ls\n",
+  "t.sh: line 1: type: nosuch: not found\n",
+  1
+ ],
+ "tilde": [
+  "/home/ubuntu /root /home/ubuntu/x ~\n/home/ubuntu/y\n",
+  "",
+  0
+ ],
+ "glob-sort": [
+  "d/C d/a d/b\nd/. d/.. d/.h\nd/a d/b\nd/no*\nC\na\nb\n",
+  "",
+  0
+ ],
+ "quotes-mix": [
+  "abc de\n2\na$b\"c\\d\\e\n",
+  "",
+  0
+ ],
+ "ansi-c": [
+  "tab\there\né\nq'q\n",
+  "",
+  0
+ ],
+ "special-params": [
+  "3 one two words\none two words three\nt.sh\n",
+  "",
+  0
+ ],
+ "lineno": [
+  "2\n3\n",
+  "",
+  0
+ ],
+ "while-break": [
+  "1\n3\n4\n",
+  "",
+  0
+ ],
+ "break-nested": [
+  "11\nend\n",
+  "",
+  0
+ ],
+ "until": [
+  "3\n2\n1\n",
+  "",
+  0
+ ],
+ "select-xargs": [
+  "item a\nitem b\nitem c\n<1 2 3>\n",
+  "",
+  0
+ ],
+ "test-stdin": [
+  "pipe\n",
+  "",
+  0
+ ],
+ "dev-stdin": [
+  "piped\nfrom arg\nx\n",
+  "",
+  0
+ ],
+ "bash-s": [
+  "2 -a b\nbash x\n",
+  "",
+  0
+ ],
+ "bash-c-args": [
+  "zero one 2\nbash\n",
+  "",
+  0
+ ],
+ "bash-flags": [
+  "a\n1\na\nb\n0\n1\n",
+  "+ echo a\n+ false\n+ echo b\n",
+  0
+ ],
+ "shebang-flags": [
+  "1\n",
+  "",
+  0
+ ],
+ "shebang-env": [
+  "env ./s q\n",
+  "",
+  0
+ ],
+ "sh-notfound": [
+  "127\n",
+  "t.sh: 1: nosuchcmd: not found\n",
+  0
+ ],
+ "sh-bashism": [
+  "127\n",
+  "t.sh: 1: [[: not found\n",
+  0
+ ],
+ "sh-echo": [
+  "-e a\tb\nx\ty\nz\n",
+  "",
+  0
+ ],
+ "sh-cd": [
+  "2\n",
+  "t.sh: 1: cd: can't cd to /nope\n",
+  0
+ ],
+ "sh-source": [
+  "1\n127\n",
+  "t.sh: 1: source: not found\n",
+  0
+ ],
+ "sh-syntax": [
+  "a\n",
+  "t.sh: 3: Syntax error: end of file unexpected (expecting \"fi\")\n",
+  2
+ ],
+ "sh-c-notfound": [
+  "127\n",
+  "sh: 1: nosuch: not found\nsh: 1: Syntax error: \")\" unexpected\n",
+  2
+ ],
+ "sh-shebang": [
+  "127\n",
+  "./s: 2: nosuch: not found\n",
+  0
+ ],
+ "time": [
+  "0\n",
+  "\nreal\t0m0.001s\nuser\t0m0.000s\nsys\t0m0.000s\n",
+  0
+ ],
+ "env-i": [
+  "1 []\n",
+  "",
+  0
+ ],
+ "exit-text": [
+  "2\n44\n",
+  "bash: line 1: exit: abc: numeric argument required\n",
+  0
+ ],
+ "return-outside": [
+  "2\n",
+  "t.sh: line 1: return: can only `return' from a function or sourced script\n",
+  0
+ ],
+ "times-kill": [
+  "0\n1\n",
+  "t.sh: line 1: kill: (999999) - No such process\n",
+  0
+ ],
+ "pipe-read-scope": [
+  "[]\n[]\n",
+  "",
+  0
+ ],
+ "group-redirect": [
+  "a\nb\nc\n2\n",
+  "",
+  0
+ ],
+ "and-or": [
+  "a\nb\n1\n0\n",
+  "",
+  0
+ ],
+ "comments": [
+  "a\na#b #c\n",
+  "",
+  0
+ ],
+ "long-script": [
+  "[INFO] made one\n[INFO] made two\n[PORT] ssh=22\n[PORT] http=80\n[ARCH] amd64\n[VER] 1-2\n[CFG] name -> demo\n[CFG] path -> /opt/x=y\n0\n[INFO] cleaned\n",
+  "",
+  0
+ ],
+ "assign-with-redirect": [
+  "[] 2\nout\nerr\n",
+  "ls: cannot access '/nope': No such file or directory\n",
+  0
+ ],
+ "c-unterminated-if": [
+  "",
+  "bash: -c: line 2: syntax error: unexpected end of file\n",
+  2
+ ],
+ "c-unterminated-quote": [
+  "",
+  "bash: -c: line 1: unexpected EOF while looking for matching `\"'\nbash: -c: line 2: syntax error: unexpected end of file\n",
+  2
+ ],
+ "exec-tee": [
+  "shown\nhidden\n",
+  "",
+  0
+ ],
+ "args-under-u": [
+  "[]\n<x><y z>\n",
+  "",
+  0
+ ],
+ "heredoc-quotes": [
+  "\"q\" \\\"r\\\" $v 1 t \\ a  b 'single 1'\n",
+  "",
+  0
+ ],
+ "heredoc-unterminated": [
+  "text\n",
+  "t.sh: line 2: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\n",
+  0
+ ],
+ "last-argument": [
+  "/tmp/w/x/y\none two\ntwo\n",
+  "",
+  0
+ ],
+ "captured-status": [
+  "6\n1\n0\n0\n",
+  "",
+  0
+ ],
+ "default-words": [
+  "2\n1\n1\n",
+  "",
+  0
+ ],
+ "background-output": [
+  "bg\ndone\n",
+  "",
+  0
+ ],
+ "background-wait-code": [
+  "3\n4\n4\n",
+  "",
+  0
+ ],
+ "background-list": [
+  "1\n2\n3\nall\n",
+  "",
+  0
+ ],
+ "wait-n-unknown": [
+  "127\n",
+  "t.sh: line 1: wait: pid 99999 is not a child of this shell\n",
+  0
+ ],
+ "for-braces": [
+  "0\n1\na\nb\n",
+  "",
+  0
+ ],
+ "nested-quotes": [
+  "a b  c d\nx  y\n",
+  "",
+  0
+ ],
+ "backslash-newline": [
+  "ab cd e\\\nf\n",
+  "",
+  0
+ ],
+ "loop-redirect": [
+  "2-1\n4-3\n",
+  "",
+  0
+ ],
+ "case-classes": [
+  "l\nu\no\nd\n",
+  "",
+  0
+ ],
+ "string-tests": [
+  "1\n2\n3\n4\n5\n6\n",
+  "",
+  0
+ ],
+ "test-errors": [
+  "2\n2\n2\n2\n",
+  "t.sh: line 1: [: x: integer expression expected\nt.sh: line 1: [: a: unary operator expected\nt.sh: line 1: [: missing `]'\nt.sh: line 1: test: too many arguments\n",
+  0
+ ],
+ "arithmetic-errors": [
+  "",
+  "t.sh: line 1: 1/0: division by 0 (error token is \"0\")\n",
+  1
+ ],
+ "arithmetic-error-name": [
+  "",
+  "t.sh: line 1: 3 4: syntax error in expression (error token is \"4\")\n",
+  1
+ ],
+ "bad-substitution": [
+  "",
+  "t.sh: line 1: ${x y}: bad substitution\n",
+  1
+ ],
+ "readonly-error": [
+  "",
+  "t.sh: line 1: r: readonly variable\n",
+  1
+ ],
+ "function-return": [
+  "44\n1\n",
+  "",
+  0
+ ],
+ "many-expansions": [
+  "/usr/local/lib/x.tar /usr/local/lib/x usr/local/lib/x.tar.gz x.tar.gz /usr/L/lib/x.tar.gz /usr/_oca_/_ib/x.tar.gz 23 local tar.gz /USR/LOCAL/LIB/X.TAR.GZ /usr/local/lib/x.tar.gz\n",
+  "",
+  0
+ ],
+ "indirect-2": [
+  "c\n14\n",
+  "",
+  0
+ ],
+ "printf-forms-2": [
+  "00042|ab   | 3.14|ff|10|x|a\tb|%|end\na b\nc \n31\n8\n65\n0\n1\n",
+  "t.sh: line 2: printf: abc: invalid number\n",
+  0
+ ],
+ "echo-forms": [
+  "a\tbAéA\nx\na\\tb\n-- x\nq\n",
+  "",
+  0
+ ],
+ "umask-ulimit": [
+  "0022\n600\nu=rwx,g=,o=\n0027\n0\n",
+  "",
+  0
+ ],
+ "type-forms": [
+  "cd is a shell builtin\nls is /usr/bin/ls\nif is a shell keyword\nf is a function\nf () \n{ \n    echo hi\n}\nfunction\nfile\nbuiltin\nkeyword\n/usr/bin/ls\ncd\nf\n",
+  "t.sh: line 1: type: nope: not found\n",
+  0
+ ],
+ "set-forms": [
+  "ehB\na b 2\n1 2\n",
+  "",
+  0
+ ],
+ "trap-forms": [
+  "trap -- 'echo bye' EXIT\nint\nafter\n",
+  "",
+  0
+ ],
+ "pipe-status": [
+  "1 0 3\n1\n",
+  "",
+  0
+ ],
+ "read-forms": [
+  "a|b:c\nsecond line\n1\nabc\nx\nr\n",
+  "",
+  0
+ ],
+ "select-off": [
+  "a1\na2\na3\nb1\nb2\nb3\n05\n06\n07\nz\ny\nx\n1 5 9 xz xyz {a}\n",
+  "",
+  0
+ ],
+ "globs": [
+  "",
+  "t.sh: line 1: syntax error near unexpected token `('\nt.sh: line 1: `touch a1 a2 b1 .h; echo a* [!a]* ?1 nope* .h*; shopt -s nullglob; echo nope*; shopt -s extglob; echo !(a*) @(a1|b1)'\n",
+  2
+ ],
+ "tilde-2": [
+  "/home/ubuntu /root ~nobodyx ~ a~\n/home/ubuntu/y\n/home/ubuntu/z\n",
+  "",
+  0
+ ],
+ "deep-functions": [
+  "3628800\n",
+  "",
+  0
+ ],
+ "seq-loops": [
+  "1x\n1y\n",
+  "",
+  0
+ ],
+ "sort-uniq-awk": [
+  "a 1\nb 5\n      2 x\n      1 y\n",
+  "",
+  0
+ ],
+ "sed-forms": [
+  "0ne tw0\na-b\n2\n3\n",
+  "",
+  0
+ ],
+ "find-exec": [
+  "F d/a.sh\nF d/e/b.sh\nd/a.sh d/c.txt\nd/e/b.sh\n",
+  "",
+  0
+ ],
+ "xargs-forms": [
+  "<a b c>\nn 1\nn 2\nx y\n",
+  "",
+  0
+ ],
+ "error-codes": [
+  "127\n127\n126\n1\n1\n",
+  "t.sh: line 1: nosuch: command not found\nt.sh: line 1: ./nofile: No such file or directory\nt.sh: line 1: ./noexec: Permission denied\nt.sh: line 1: ./missing: No such file or directory\nt.sh: line 1: cd: /nope: No such file or directory\n",
+  0
+ ],
+ "dash-errors": [
+  "127\n127\n2\n",
+  "t.sh: 1: nosuch: not found\nt.sh: 1: ./nofile: not found\nt.sh: 1: cd: can't cd to /nope\nt.sh: 1: arithmetic expression: division by zero: \"1/0\"\n",
+  2
+ ],
+ "dash-forms": [
+  "a\tb\n-e x\neq\nls is /usr/bin/ls\ncd is a shell builtin\nz\nt.sh\n",
+  "",
+  0
+ ],
+ "dash-double-bracket": [
+  "127\n",
+  "t.sh: 1: [[: not found\n",
+  0
+ ],
+ "dash-source": [
+  "sourced\n127\n",
+  "t.sh: 1: source: not found\n",
+  0
+ ],
+ "dash-array": [
+  "",
+  "t.sh: 1: Syntax error: \"(\" unexpected\n",
+  2
+ ],
+ "dash-procsub": [
+  "",
+  "t.sh: 1: Syntax error: \"(\" unexpected\n",
+  2
+ ],
+ "dash-function-word": [
+  "",
+  "t.sh: 1: Syntax error: \"}\" unexpected\n",
+  2
+ ],
+ "dash-local": [
+  "",
+  "t.sh: 1: Syntax error: redirection unexpected\n",
+  2
+ ],
+ "expansion-before-redirect": [
+  "\n\n",
+  "ls: cannot access '/nope': No such file or directory\nls: cannot access '/nope2': No such file or directory\n",
+  0
+ ],
+ "function-printing": [
+  "f () \n{ \n    if true; then\n        echo a;\n    else\n        echo b;\n    fi;\n    for i in 1 2;\n    do\n        echo $i | cat;\n    done;\n    while false; do\n        :;\n    done;\n    case $1 in \n        a | b)\n            echo x\n        ;;\n        *)\n            echo y\n        ;;\n    esac;\n    ( echo s );\n    { \n        echo g\n    };\n    [[ a = b ]] && echo z > /dev/null 2>&1;\n    local x=1\n}\n",
+  "",
+  0
+ ],
+ "function-passed-on": [
+  "in child\n",
+  "",
+  0
+ ],
+ "dash-background-redirect": [
+  "a\n0 f\n",
+  "",
+  0
+ ],
+ "dash-braces": [
+  "{1..3} {a,b}\n",
+  "",
+  0
+ ],
+ "dash-ansi-quote": [
+  "$a\n$b\n",
+  "",
+  0
+ ],
+ "dash-empty-variables": [
+  "[][][][][][]\n",
+  "",
+  0
+ ],
+ "dash-euid": [
+  "0\n",
+  "t.sh: 1: [: Illegal number: \n",
+  0
+ ],
+ "dash-id": [
+  "not root\n",
+  "",
+  0
+ ],
+ "dash-substring": [
+  "",
+  "t.sh: 1: Bad substitution\n",
+  2
+ ],
+ "dash-replace": [
+  "",
+  "t.sh: 1: Bad substitution\n",
+  2
+ ],
+ "dash-double-equal": [
+  "2\n",
+  "t.sh: 1: [: a: unexpected operator\n",
+  0
+ ],
+ "dash-arith-parens": [
+  "127\n",
+  "t.sh: 1: 1+1: not found\n",
+  0
+ ],
+ "dash-options": [
+  "",
+  "t.sh: 1: set: Illegal option -o pipefail\n",
+  2
+ ],
+ "dash-trap-err": [
+  "1\n",
+  "trap: ERR: bad trap\n",
+  0
+ ],
+ "dash-read": [
+  "b\n2 \n",
+  "t.sh: 1: read: Illegal option -n\n",
+  0
+ ],
+ "dash-let": [
+  "127\n",
+  "t.sh: 1: let: not found\n",
+  0
+ ],
+ "dash-printf-q": [
+  "2\n",
+  "t.sh: 1: printf: %q: invalid directive\n",
+  0
+ ],
+ "dash-syntax-if": [
+  "",
+  "t.sh: 2: Syntax error: end of file unexpected (expecting \"fi\")\n",
+  2
+ ],
+ "dash-unterminated": [
+  "",
+  "t.sh: 2: Syntax error: Unterminated quoted string\n",
+  2
+ ],
+ "dash-heredoc": [
+  "a /home/ubuntu $x\n",
+  "",
+  0
+ ],
+ "dash-nested": [
+  "<1>\n<2>\n",
+  "",
+  0
+ ],
+ "dash-set-e": [
+  "",
+  "",
+  1
+ ],
+ "dash-set-u": [
+  "",
+  "t.sh: 1: nope: parameter not set\n",
+  2
+ ],
+ "dash-dollar-names": [
+  "3 one two words three t.sh one\ntwo words\n",
+  "t.sh: 1: shift: can't shift that many\n",
+  2
+ ],
+ "dash-type": [
+  "nope: not found\n127\n/usr/bin/ls\n127\n",
+  "",
+  0
+ ],
+ "dash-bash-builtins": [
+  "a\n127\n127\n127\n",
+  "t.sh: 1: pushd: not found\nt.sh: 1: shopt: not found\nt.sh: 1: declare: not found\n",
+  0
+ ],
+ "dash-test-double": [
+  "yes\nempty\nless\n",
+  "",
+  0
+ ],
+ "dash-herestring": [
+  "before\n",
+  "t.sh: 2: Syntax error: redirection unexpected\n",
+  2
+ ],
+ "dash-readonly": [
+  "",
+  "t.sh: 1: r: is read only\n",
+  2
+ ],
+ "dash-cd-missing": [
+  "failed\n",
+  "t.sh: 1: cd: can't cd to /nope\nt.sh: 1: .: cannot open ./nope.sh: No such file\n",
+  2
+ ],
+ "dash-dot-path": [
+  "",
+  "t.sh: 1: .: nope.sh: not found\n",
+  2
+ ],
+ "dash-echo-options": [
+  "a\n-ne b\n\nx\ny\n",
+  "",
+  0
+ ],
+ "dash-kill": [
+  "0\n1\n",
+  "t.sh: 1: kill: No such process\n\n",
+  0
+ ],
+ "dash-exec": [
+  "",
+  "t.sh: 1: exec: nosuchprogram: not found\n",
+  127
+ ],
+ "dash-unset-parameter": [
+  "d e \n",
+  "t.sh: 1: x: gone\n",
+  2
+ ],
+ "dash-prefix": [
+  "a/b.c.d b.c.d /a/b.c /a/b 8\n",
+  "",
+  0
+ ],
+ "dash-while-read": [
+  "a1\nb2\n3\n",
+  "",
+  0
+ ],
+ "dash-command-string": [
+  "x y\n4\n5\n",
+  "",
+  0
+ ],
+ "bash-exec-missing": [
+  "",
+  "t.sh: line 1: exec: nosuchprogram: not found\n",
+  127
+ ],
+ "bash-dot-missing": [
+  "1\n1\n",
+  "t.sh: line 1: nope.sh: No such file or directory\nt.sh: line 1: ./nope.sh: No such file or directory\n",
+  0
+ ],
+ "bash-return-outside": [
+  "2\n",
+  "t.sh: line 1: return: can only `return' from a function or sourced script\n",
+  0
+ ],
+ "bash-break-outside": [
+  "0\n",
+  "t.sh: line 1: break: only meaningful in a `for', `while', or `until' loop\n",
+  0
+ ],
+ "bash-local-outside": [
+  "1\n",
+  "t.sh: line 1: local: can only be used in a function\n",
+  0
+ ],
+ "bash-cd-args": [
+  "1\n0\n/tmp/w\n",
+  "t.sh: line 1: cd: too many arguments\n",
+  0
+ ],
+ "bash-export-forms": [
+  "A=1\nB=2\n0\n1\n",
+  "t.sh: line 1: export: `1x=2': not a valid identifier\n",
+  0
+ ],
+ "bash-unset-forms": [
+  "[]\n2 0 2\n0\n",
+  "t.sh: line 1: f: command not found\n",
+  0
+ ],
+ "bash-declare-print": [
+  "declare -i n=\"8\"\ndeclare -r k=\"v\"\ndeclare -a a=([0]=\"1\" [1]=\"2 3\")\ndeclare -A m=([x]=\"1\" )\ndeclare -x e=\"z\"\n1\n",
+  "t.sh: line 1: declare: nope: not found\n",
+  0
+ ],
+ "bash-mapfile": [
+  "2 b c\n1\n2\n",
+  "",
+  0
+ ],
+ "bash-getopts": [
+  "1\nx=1\ny=\n?=\n?=\n",
+  "t.sh: illegal option -- z\nt.sh: option requires an argument -- x\n",
+  0
+ ],
+ "bash-printf-v": [
+  "007\n4\nab        |+5  5\nabc|   42\n",
+  "",
+  0
+ ],
+ "bash-date": [
+  "Thu Jan  1 00:00:00 UTC 1970\n1577934245\n1970-01-02_00:00:00\n",
+  "",
+  0
+ ],
+ "bash-digests": [
+  "aGVsbG8K\nhello\n098f6bcd4621d373cade4e832627b4f6  -\n9f86d081884c7d65\n0000000   t   e   s   t  \\n\n 74 65 73 74 0a\n",
+  "",
+  0
+ ],
+ "bash-tr-cut": [
+  "HELLO WORLD\nb:c\ncba\nheo\na b\n1+2+3+4+5\n3\n2\n1\n",
+  "",
+  0
+ ],
+ "bash-grep": [
+  "foo1\nFOO2\n1\n2:bar\nbar\nFOO2\n1\n2\n1\n2\n",
+  "grep: nofile: No such file or directory\n",
+  0
+ ],
+ "bash-awk": [
+  "1 a\n2 b\n3 c\nb 2\n2 3\na-1\nb-2\nc-3\n2.00\n",
+  "",
+  0
+ ],
+ "bash-head-tail": [
+  "1\n2\n9\n10\n9\n10\n1\n2\n1\n2\n10 n\n10 10 21\n",
+  "",
+  0
+ ],
+ "bash-missing-files": [
+  "2\n1\n1\n1\n1\n1\n1\n1\n",
+  "ls: cannot access 'nofile': No such file or directory\ncat: nofile: No such file or directory\nrm: cannot remove 'nofile': No such file or directory\nmv: cannot stat 'nofile': No such file or directory\ncp: cannot stat 'nofile': No such file or directory\nmkdir: cannot create directory ‘a/b’: No such file or directory\nrmdir: failed to remove 'nofile': No such file or directory\ntouch: cannot touch 'a/b': No such file or directory\n",
+  0
+ ],
+ "bash-chmod": [
+  "755 -rwxr-xr-x\n675 -rw-rwxr-x\n1\nf\n2\n",
+  "chmod: invalid mode: ‘9’\nTry 'chmod --help' for more information.\n",
+  0
+ ],
+ "bash-tar": [
+  "d/\nd/x\nhi\nhi\n2\n",
+  "tar: nofile.tar: Cannot open: No such file or directory\ntar: Error is not recoverable: exiting now\n",
+  0
+ ],
+ "bash-find": [
+  "d\nd/a\nd/e\nd/e/b\nd/e/b\nd\nd/e\n1\nd\nd/e\n",
+  "find: ‘nodir’: No such file or directory\n",
+  0
+ ],
+ "bash-expr": [
+  "1000\nubuntu\nubuntu\n1024\n7\n12\n1\n0\n1\n2\n",
+  "expr: syntax error: missing argument after ‘+’\n",
+  0
+ ],
+ "bash-kill": [
+  "143\n1\n0\n2\n",
+  "t.sh: line 1: kill: (999999) - No such process\nkill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]\n",
+  0
+ ],
+ "bash-nohup": [
+  "hi\n0\n124\nfast\n1\nn\n",
+  "",
+  0
+ ],
+ "bash-test-files": [
+  "-ee -fe -re -en -fn -sn -rn -ed -dd -sd -rd -Ll \n",
+  "",
+  0
+ ],
+ "bash-ls-forms": [
+  "a\nb\nd\nt.sh\n.\n..\n.h\na\nb\nd\nt.sh\nd\n5\na\nb\n2\na\nb\nd/\nt.sh\n",
+  "ls: cannot access 'nofile': No such file or directory\n",
+  0
+ ],
+ "bash-cat-forms": [
+  "     1\ta\n     2\t\n     3\t\n     4\tb\tc\n     1\ta\n\n\n     2\tb\tc\na\n\nb\tc\na$\n$\n$\nb^Ic$\n4\n",
+  "",
+  0
+ ],
+ "bash-sort-forms": [
+  "1\n10\n2\n9\n1\n2\n9\n10\n10\na,1\nb,2\na\nb\n1.9\n1.10\n",
+  "",
+  0
+ ],
+ "bash-sed-forms": [
+  "a=9\nb=2\nb=2\nb=2\na=9\n2=b\n9a\n2b\na=9\nb=2\nnew\ntop\na=9\nb=2\nx=9\ny=2\n",
+  "",
+  0
+ ],
+ "bash-pipe-fail": [
+  "1\n0\n1\n",
+  "",
+  0
+ ],
+ "bash-seq": [
+  "1\n2\n3\n0\n2\n4\n6\n1,2,3\n08\n09\n10\n11\n3\n2\n1\n0.5 1.0 1.5 \n",
+  "",
+  0
+ ],
+ "bash-basename": [
+  "b\n/a\n/\n.\n/tmp/w\n14\n",
+  "",
+  0
+ ],
+ "bash-xargs-more": [
+  "a\nb\na\nb c\nempty\n1 2\n3\n",
+  "",
+  0
+ ],
+ "bash-diff": [
+  "2c2\n< b\n---\n> B\n3a4\n> d\n1\n0\nFiles x and y differ\nx y differ: byte 3, line 2\n1\na\nc\n@@ -1,3 +1,4 @@\n a\n-b\n+B\n c\n+d\n",
+  "",
+  0
+ ],
+ "bash-env": [
+  "A=1\n1\n/home/ubuntu\n1\n127\n",
+  "env: ‘nosuch’: No such file or directory\n",
+  0
+ ],
+ "bash-long-pipeline": [
+  "4\n",
+  "",
+  0
+ ],
+ "bash-here-variable": [
+  "line one\n  line two\n2\n",
+  "",
+  0
+ ],
+ "bash-numbers": [
+  "44\n2 -2 -2 16 -1\n12 7\n1\n",
+  "t.sh: line 1: 08: value too great for base (error token is \"08\")\n",
+  1
+ ],
+ "bash-strings": [
+  "hello world HELLO WORLD Hell0 World Hell0 W0rld World Hello  Hello 11\nmatch\nWorld\n",
+  "",
+  0
+ ],
+ "bash-process": [
+  "written\ngone\nto5\n",
+  "t.sh: line 1: 5: Bad file descriptor\n",
+  1
+ ],
+ "bash-until": [
+  "3 2 1 \n0\n",
+  "",
+  0
+ ],
+ "bash-errexit-forms": [
+  "still\nhere\n",
+  "",
+  1
+ ],
+ "bash-errexit-function": [
+  "in f\n",
+  "",
+  1
+ ],
+ "bash-errexit-assign": [
+  "",
+  "",
+  1
+ ],
+ "bash-nounset": [
+  "unset\n",
+  "t.sh: line 1: x: unbound variable\n",
+  1
+ ],
+ "bash-xtrace": [
+  "",
+  "+ a='b c'\n+ echo b c 'b c'\n+ '[' -n 'b c' ']'\n+ for i in 1\n+ :\n+ ((  1 + 1  ))\n+ set +x\n",
+  0
+ ],
+ "bash-source-args": [
+  "2 p\n4\n3 one\n3\n",
+  "",
+  0
+ ],
+ "bash-function-args": [
+  "t.sh 3 a b c\nz\none\n",
+  "",
+  0
+ ],
+ "bash-recursion": [
+  "3\n2\n1\n",
+  "",
+  0
+ ],
+ "bash-comments-crlf": [
+  "0000000   a  \\r  \\n   b  \\r  \\n\n0000006\n",
+  "",
+  0
+ ],
+ "bash-cr-command": [
+  "2\n",
+  "crlf.sh: line 1: $'ls\\r': command not found\ncrlf.sh: line 5: syntax error: unexpected end of file\n",
+  0
+ ],
+ "function-printing-2": [
+  "f is a function\nf () \n{ \n    cat <<EOF && \nhi $1\nEOF\n echo x\n    echo z\n}\ng is a function\ng () \n{ \n    cat <<'E' |\naa\nE\n  tr a b\n    echo q;\n    sleep 0 & wait\n}\nh is a function\nh () \n{ \n    for ((i=0; i<2; i++))\n    do\n        echo $i;\n    done;\n    until false; do\n        break;\n    done;\n    while read a; do\n        echo \"$a\";\n    done < /etc/hostname\n}\nk is a function\nk () \n{ \n    if a; then\n        b;\n    else\n        if c; then\n            d;\n        else\n            e;\n        fi;\n    fi;\n    [[ -f x && ! -d y ]] || return 1;\n    (( i++ ));\n    x=1 y=2 echo \"$@\" 1>&2 2>> log\n}\nm is a function\nm () \n{ \n    ( echo sub )\n}\nn is a function\nn () \n{ \n    function inner () \n    { \n        echo in\n    };\n    inner;\n    a & b;\n    ! c | d\n}\n",
+  "",
+  0
+ ],
+ "function-export-run": [
+  "f 1\ndeclare -fx f\nf () \n{ \n",
+  "t.sh: line 1: type: f: not found\n",
+  1
+ ],
+ "dash-kill-forms": [
+  "KILL\nTERM\n2\n0\n",
+  "t.sh: 1: kill: Illegal number: abc\n",
+  0
+ ],
+ "kill-lists": [
+  " 1) SIGHUP\t 2) SIGINT\t 3) SIGQUIT\t 4) SIGILL\t 5) SIGTRAP\n 6) SIGABRT\t 7) SIGBUS\t 8) SIGFPE\t 9) SIGKILL\t10) SIGUSR1\n11) SIGSEGV\t12) SIGUSR2\t13) SIGPIPE\t14) SIGALRM\t15) SIGTERM\n16) SIGSTKFLT\t17) SIGCHLD\t18) SIGCONT\t19) SIGSTOP\t20) SIGTSTP\n21) SIGTTIN\t22) SIGTTOU\t23) SIGURG\t24) SIGXCPU\t25) SIGXFSZ\n26) SIGVTALRM\t27) SIGPROF\t28) SIGWINCH\t29) SIGIO\t30) SIGPWR\n31) SIGSYS\t34) SIGRTMIN\t35) SIGRTMIN+1\t36) SIGRTMIN+2\t37) SIGRTMIN+3\n38) SIGRTMIN+4\t39) SIGRTMIN+5\t40) SIGRTMIN+6\t41) SIGRTMIN+7\t42) SIGRTMIN+8\n43) SIGRTMIN+9\t44) SIGRTMIN+10\t45) SIGRTMIN+11\t46) SIGRTMIN+12\t47) SIGRTMIN+13\n48) SIGRTMIN+14\t49) SIGRTMIN+15\t50) SIGRTMAX-14\t51) SIGRTMAX-13\t52) SIGRTMAX-12\n53) SIGRTMAX-11\t54) SIGRTMAX-10\t55) SIGRTMAX-9\t56) SIGRTMAX-8\t57) SIGRTMAX-7\n58) SIGRTMAX-6\t59) SIGRTMAX-5\t60) SIGRTMAX-4\t61) SIGRTMAX-3\t62) SIGRTMAX-2\n63) SIGRTMAX-1\t64) SIGRTMAX\t\nKILL\n15\nTERM\n0\n",
+  "t.sh: line 1: kill: 999: invalid signal specification\nt.sh: line 1: kill: FOO: invalid signal specification\nkill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]\n",
+  2
+ ],
+ "dev-stdin-forms": [
+  "a\nb\nc\nd\nf\n0\n/proc/self/fd/0\n/proc/self/fd/1\n/proc/self/fd\n",
+  "e\nf\n",
+  0
+ ],
+ "dev-forms": [
+  "0\n 00 00 00 00\n1\n3072\n0\n",
+  "t.sh: line 1: echo: write error: No space left on device\n",
+  0
+ ],
+ "loader-forms": [
+  "payload sh 0\npayload sh 2\npayload /dev/fd/63 0\npayload t.sh 3\npayload name 3\npayload bash 0\n",
+  "",
+  0
+ ],
+ "loader-hex": [
+  "hi\nmade\noctal\n",
+  "",
+  0
+ ],
+ "loader-python": [
+  "aaa\n['x', 'y']\n['-', 'z']\nTrue\n",
+  "",
+  0
+ ],
+ "loader-chain": [
+  "bot one\nbot two\nbot three\n",
+  "ls: cannot access '.x': No such file or directory\n",
+  2
+ ],
+ "rename-tools": [
+  "copied\nin\n/\nmoved\n",
+  "",
+  0
+ ],
+ "path-tricks": [
+  "fake\n/tmp/w/bin/ls\nfake\nls\n127\n",
+  "t.sh: line 1: ls: No such file or directory\n",
+  0
+ ],
+ "quoting-tricks": [
+  "0\njoined\n0\nansi\nparts\nbrace list\nifs\ny\n",
+  "",
+  0
+ ],
+ "redirect-many": [
+  "o\ne\nE\no\nls: cannot access 'nofile': No such file or directory\nx\n1\n",
+  "",
+  0
+ ],
+ "while-pipeline": [
+  "b:2\nc:3\n1,2,3,\n432\n",
+  "",
+  0
+ ],
+ "text-tools": [
+  "      2 a\n      1 b\n      1 c\na\nb\nc\nc\na\nc\na\nb\n     1\tb\n     2\ta\n     3\tc\n     4\ta\nb,a,c,a\ncba\nbaca\na\nab\ncd\ne\n4 4 8 t\n4\nb\tb\n",
+  "",
+  0
+ ],
+ "text-tools-2": [
+  "1 x\n2 y\na b c\nheLo\nc 3\n6 3\n v\nb\naXb-\n2\n3\n5\n2\n4\n5\n",
+  "",
+  0
+ ],
+ "text-tools-3": [
+  "1 2 3\nn 1 2\nn 3 4\ni=1\ni=2\na\nb\na\nb\n\n3\n2\n4\nbcd\n3\nbc\n2.0K\n12: 2 2 3\n",
+  "",
+  0
+ ],
+ "file-tools": [
+  "d:\na\ne\n\nd/e:\nb\nf\n\nd/e/f:\n1\n1\na\nt.sh\n1\n0\nnothing\nlink\ndangling\n",
+  "rmdir: failed to remove 'd/e': Directory not empty\nrm: cannot remove 'd': Is a directory\nrm: cannot remove 'nofile': No such file or directory\ncp: cannot stat 'nofile': No such file or directory\nmv: cannot stat 'nofile': No such file or directory\nmkdir: cannot create directory ‘a’: File exists\nmkdir: cannot create directory ‘q/r’: File exists\ncat: dl: No such file or directory\nls: cannot access 'dl': No such file or directory\n",
+  0
+ ],
+ "file-times": [
+  "1577934245 2020-01-02 03:04:05.000000000 +0000 0 o regular empty file -rw-r--r-- 644\n2020 o\nnewer\n./n\n./t.sh\n./o\n1970-01-01\n2020-01-03\n",
+  "",
+  0
+ ],
+ "archive-forms": [
+  "s/\ns/a\ns/b\n2\n1\na.gz\nb\n1\n3\n2\n",
+  "tar (child): nofile.tgz: Cannot open: No such file or directory\ntar (child): Error is not recoverable: exiting now\ntar: Child returned status 2\ntar: Error is not recoverable: exiting now\n",
+  0
+ ],
+ "permission-forms": [
+  "1\nx\n4755\n644 -rw-r--r--\n1\n1\n1\n1\n",
+  "cat: p: Permission denied\ntouch: cannot touch 'k/z': Permission denied\ncat: /etc/shadow: Permission denied\nt.sh: line 1: /etc/x: Permission denied\nrm: cannot remove '/etc/passwd': Permission denied\n",
+  0
+ ],
+ "math-tools": [
+  "1024 1 31 8 5 1 -6 16 -3 4\n15\n17\n36 19\n03.14|ff|10|1.234568e+04|ab   |   cd|x\n255 1\n",
+  "",
+  0
+ ],
+ "variables-forms": [
+  "x y x  y\nx  y\n[def] [set] set\n3 3\n2\nhome\n*\n",
+  "t.sh: line 1: g: readonly variable\n",
+  1
+ ],
+ "bash-c-lines": [
+  "one\ntwo\n",
+  "bash: line 2: nosuch: command not found\nbash: line 3: nosuch2: command not found\nbash: line 4: cd: /nowhere: No such file or directory\n",
+  1
+ ],
+ "bash-c-heredoc": [
+  "in c\nbash 4\n",
+  "",
+  0
+ ],
+ "nested-shells": [
+  "127\n7\n127 sh\ninner\n4\n9\nt.sh: line 5: PID Killed                  bash -c 'kill -9 $$'\n137\n",
+  "sh: 1: nosuch: not found\nbash: line 1: nosuch: command not found\nbash: line 1: nosuch: command not found\n",
+  0
+ ],
+ "exec-path-missing": [
+  "",
+  "t.sh: line 1: /tmp/w/nope.sh: No such file or directory\n",
+  127
+ ],
+ "exec-path-missing-dash": [
+  "",
+  "t.sh: 1: exec: ./nope.sh: not found\n",
+  127
+ ],
+ "run-directory": [
+  "126\n126\n126\n127\nno shebang ./ns\n127\n",
+  "t.sh: line 1: ./dd: Is a directory\nt.sh: line 1: dd/: Is a directory\nt.sh: line 1: ./nx: Permission denied\nt.sh: line 1: /nope/x: No such file or directory\n./nx: line 1: text: command not found\n",
+  0
+ ],
+ "bad-shebang": [
+  "126\n126\n",
+  "t.sh: ./b: /bin/nosuch: bad interpreter: No such file or directory\n",
+  0
+ ],
+ "pipes-and-status": [
+  "0\n1 0 1\n1\n127 0\n3 4 0\ny\ny\nabc\nab\n1\n0\n",
+  "t.sh: line 1: nosuch: command not found\n",
+  0
+ ],
+ "process-info": [
+  "1\n0\n1\n1\n0\n1\n2\n1\nt.sh\nhB\n5 5.1.16(1)-release\n5.1.16(1)-release\n",
+  "",
+  0
+ ],
+ "options-forms": [
+  "*\nok\ntr\n2\na b\n27\n\nz*\n1\n",
+  "+ echo tr\n+ set +x\nt.sh: line 1: nc: cannot overwrite existing file\n",
+  0
+ ],
+ "time-forms": [
+  "1709208000 060 08 4 Thursday February 29 12:00:00 PM 24 UTC\n1\n%Q\n1970\nin time\n124\n1\n",
+  "date: invalid date ‘nonsense’\n",
+  0
+ ],
+ "crontab-forms": [
+  "1\n* * * * * /tmp/x\n2\n",
+  "no crontab for ubuntu\nno crontab for ubuntu\n",
+  1
+ ],
+ "dash-pipeline": [
+  "b a\n1\n3\n3\nm\nd 1 \n3\n",
+  "",
+  0
+ ],
+ "dash-loader": [
+  "found\nbin.x86\nbin.mips\nbin.arm\nLinux\nuser\nro\nthree\n2\n",
+  "t.sh: 1: 3: Bad file descriptor\n",
+  0
+ ],
+ "dash-set-e-more": [
+  "kept\nstill\nc 2\nassign\n",
+  "",
+  1
+ ],
+ "dash-errors-2": [
+  "127\n127\n2\n2\n",
+  "t.sh: 1: nosuch: not found\nt.sh: 1: ./nofile: not found\nt.sh: 1: cd: can't cd to /nowhere\nt.sh: 1: cannot create /nowhere/x: Directory nonexistent\nt.sh: 1: .: cannot open ./nofile: No such file\n",
+  2
+ ],
+ "dash-trap": [
+  "trap -- 'echo bye' EXIT\ntrap -- 'echo int' INT\nint\nafter\nin\nsub\nbye\n",
+  "",
+  3
+ ],
+ "dash-functions": [
+  "1 2 2\n[]\n2 3\nf is a shell function\nf\n",
+  "t.sh: 1: f: not found\n",
+  127
+ ],
+ "killed-message": [
+  "t.sh: line 1: PID Killed                  bash -c 'kill -9 $$'\nTerminated\n143\n130\n",
+  "",
+  0
+ ],
+ "exec-path-forms": [
+  "127\n126\n126\n126\n",
+  "t.sh: line 1: /tmp/w/nope: No such file or directory\nt.sh: line 1: /tmp/w/d: Is a directory\nt.sh: line 1: exec: /tmp/w/d: cannot execute: Is a directory\nt.sh: line 1: /tmp/w/f: Permission denied\nt.sh: line 1: exec: /tmp/w/f: cannot execute: Permission denied\nt.sh: line 1: /etc/passwd: Permission denied\nt.sh: line 1: exec: /etc/passwd: cannot execute: Permission denied\n",
+  0
+ ],
+ "exec-path-forms-dash": [
+  "127\n126\n126\n",
+  "t.sh: 1: exec: ./nope: not found\nt.sh: 1: exec: ./d: Permission denied\nt.sh: 1: exec: ./f: Permission denied\n",
+  0
+ ],
+ "sourced-errors": [
+  "2\n",
+  "./lib.sh: line 1: nosuch1: command not found\n./lib.sh: line 2: cd: /nowhere: No such file or directory\n./lib.sh: line 4: nosuch2: command not found\nt.sh: line 1: nosuch3: command not found\n./bad.sh: line 1: syntax error near unexpected token `then'\n./bad.sh: line 1: `if then'\nlib.sh: line 4: nosuch2: command not found\n",
+  127
+ ],
+ "exported-function-errors": [
+  "",
+  "environment: nosuch: command not found\nenvironment: nosuch: command not found\nbash: line 1: nosuch4: command not found\n",
+  127
+ ],
+ "shebang-forms": [
+  "env ./a 2\n1\n127\n127\nhi\r\n0\n",
+  "/usr/bin/env: ‘nosuch’: No such file or directory\n/usr/bin/env: ‘bash\\r’: No such file or directory\n",
+  0
+ ],
+ "shebang-dash": [
+  "127\n127\n",
+  "t.sh: 1: ./b: not found\nt.sh: 1: ./c: not found\n",
+  0
+ ],
+ "getopt-forms": [
+  " -a -b c -- d\n -a -b 'x y' --alpha --beta '2' --gamma '' -- 'rest' 'it'\\''s'\n --\n1\n4\n4 -v one\n",
+  "getopt: invalid option -- 'x'\ngetopt: unrecognized option '--nope'\ngetopt: option requires an argument -- 'b'\n",
+  0
+ ],
+ "split-join": [
+  "xaa\nxab\nxac\n9\n10\np.000\np.001\np.002\np.003\np.004\n1\n2\n3a 1 x\nc 3 y\na 1 x\nb 2\nc 3 y\na:1:2\na\nb\nc\n",
+  "",
+  0
+ ],
+ "numbers-tools": [
+  "12: 2 2 3\n97: 97\n1000000007: 1000000007\n1\n1.5K\n10K\n1.0M\n1.5K\n999\n2048\n4.0Ki\n2\n2\n",
+  "factor: ‘abc’ is not a valid positive integer\nnumfmt: invalid number: ‘x’\nnumfmt: rejecting suffix in input: ‘5K’ (consider using --from)\n",
+  0
+ ],
+ "expr-forms": [
+  "14\n20\n3\n-3\n-1\n1\n0\n0\n1\n\n1\n2\n2\n2\n2\n7\n0\n2\n2\nfoo\n0\n1\n\n3\n",
+  "expr: division by zero\nexpr: non-integer argument\nexpr: syntax error: unexpected argument ‘2’\nexpr: missing operand\nTry 'expr --help' for more information.\nexpr: syntax error: expecting ')' after ‘1’\n",
+  0
+ ],
+ "date-forms": [
+  "2024-03-02\n2023-03-01\n2024-01-05 14:30:00\n1704412800\n1704450030\n1704442830\nFriday  2 2  1 FRI\n2025-W01-1 24 20 4 12/30/24\n2023-12-29\n2024-01-02\n1798214994\n1\n2024-01-05 22:00:00.000 10 10 22 PM 10:00:00 PM\n",
+  "date: invalid date ‘2024-13-01’\ndate: invalid date ‘2024-07-04 noon’\n",
+  1
+ ],
+ "xargs-delimiters": [
+  "a\n\nb\nx\n\ny\none two\nthree\nnone\na b\nc\n1\n",
+  "xargs: unmatched single quote; by default quotes are special to xargs unless you use the -0 option\n",
+  0
+ ],
+ "subshell-numbers": [
+  "0\n1\n2\n0\n1\n0\n0\n0\n0\n",
+  "",
+  0
+ ],
+ "path-empty": [
+  "127\n127\nmine\n",
+  "t.sh: line 1: ls: No such file or directory\nt.sh: line 1: ls: command not found\n",
+  0
+ ],
+ "full-device": [
+  "1\n1\nfailed\n2\n",
+  "t.sh: line 1: echo: write error: No space left on device\ncat: write error: No space left on device\nt.sh: line 1: printf: write error: No space left on device\nls: write error: No space left on device\n",
+  0
+ ],
+ "dev-links": [
+  "/proc/self/fd/0\n/proc/self/fd/1\n/proc/self/fd/2\n/proc/self/fd\nthere\nlink\nfolder\na\nc\nc\n",
+  "",
+  0
+ ],
+ "dash-redirects": [
+  "2\n2\n2\n2\n2\na b\nt.sh\n2\n",
+  "t.sh: 1: cannot open nofile: No such file\nt.sh: 1: cannot create /nowhere/b: Directory nonexistent\nt.sh: 1: cannot create /etc/x: Permission denied\nt.sh: 1: cannot create .: Is a directory\nt.sh: 1: 7: Bad file descriptor\nt.sh: 1: cannot create a b: File exists\nt.sh: 1: cannot create /nowhere/x: Directory nonexistent\n",
+  2
+ ],
+ "dash-kill-list": [
+  "0\nHUP\nINT\nQUIT\nILL\n65\nKILL\n2\n2\n2\n1\n",
+  "t.sh: 1: kill: invalid signal number or exit status: 200\nt.sh: 1: kill: Illegal option -N\nt.sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or\nkill -l [exitstatus]\nt.sh: 1: kill: No such process\n\n",
+  0
+ ],
+ "function-heredocs": [
+  "f is a function\nf () \n{ \n    cat <<A\none\nA\n\n    echo mid\n    echo end;\n    if true; then\n        cat <<B\ntwo\nB\n\n    fi\n    cat <<C > out\nthree\nC\n\n}\n",
+  "",
+  0
+ ],
+ "subshell-levels": [
+  "1\n1\n1\n2\n2\n0\n1\n1\n1\n",
+  "",
+  0
+ ],
+ "date-zones": [
+  "2024-01-05 04:50:00\n2024-01-05 18:20:30\n2024-01-06 09:20:00\n2024-01-05 22:20:00\n2024-01-05 22:20:00\ndate: invalid date ‘2024-01-05 midnight’\n2024-01-05 12:20:00\ndate: invalid date ‘yesterday noon’\n2024-01-05 09:20:30.5\n",
+  "",
+  0
+ ],
+ "xargs-quotes": [
+  "a\nb c\nd\nx y\nz\nsay\n1\na\nb c\nd\nit's\n\n1\n",
+  "xargs: unmatched double quote; by default quotes are special to xargs unless you use the -0 option\nxargs: unmatched single quote; by default quotes are special to xargs unless you use the -0 option\n",
+  0
+ ],
+ "deaths": [
+  "143\nt.sh: line 1: PID Hangup                  bash -c 'kill -HUP $$'\n129\nt.sh: line 1: PID User defined signal 1   bash -c 'kill -USR1 $$'\n138\n141\n0\n",
+  "Terminated\n",
+  0
+ ],
+ "write-errors": [
+  "2\n2\n1\n1\n1\n1\n1\n4\n",
+  "sort: fflush failed: 'standard output': No space left on device\nsort: write error\ngrep: write error: No space left on device\nhead: write error: No space left on device\ncut: write error: No space left on device\ntr: write error: No space left on device\nwc: write error\ndate: write error: No space left on device\nsed: couldn't flush stdout: No space left on device\n",
+  0
+ ],
+ "dash-kill-names": [
+  "2\n2\n2\nKILL\n0\n2\n",
+  "t.sh: 1: kill: invalid signal number or name: NOPE\nt.sh: 1: kill: Illegal number: TERM\nt.sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or\nkill -l [exitstatus]\nt.sh: 1: kill: Illegal number: abc\n",
+  0
+ ],
+ "trailing-errors": [
+  "",
+  "t.sh: line 1: nosuch1: command not found\nt.sh: line 4: nosuch2: command not found\nt.sh: line 5: cd: /nowhere: No such file or directory\nt.sh: line 8: nosuch3: command not found\n",
+  127
+ ]
+}

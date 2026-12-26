@@ -1,0 +1,64 @@
+# docker compose up -d --build                       SSH listener on port 2222, web console on port 8080
+# docker compose --profile compare up -d --build     the same, and Cowrie on port 2223 to compare
+#
+# All ports are open on this machine only. To let the network reach the SSH listener:
+#   SSH_BIND=0.0.0.0 docker compose up -d ssh        read "Running it on the open internet" in DOCUMENTATION.md first
+
+x-hardening: &hardening
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 1g
+  cpus: 2
+  pids_limit: 200
+
+services:
+  ssh:
+    <<: *hardening
+    build: .
+    image: chameleonshell
+    command: ["python", "-m", "backend.deception_engine.ssh_honeypot_server"]
+    ports: ["${SSH_BIND:-127.0.0.1}:${SSH_PORT:-2222}:2222"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      # These three reach the container only if they are set.
+      GEMINI_MODEL:
+      OLLAMA_MODEL:
+      DECOY_SEED:
+    volumes: ["data:/data"]
+    networks: ["ssh"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 2222), 4).close()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+
+  console:
+    <<: *hardening
+    build: .
+    image: chameleonshell
+    ports: ["127.0.0.1:${CONSOLE_PORT:-8080}:8080"]
+    networks: ["console"]
+
+  cowrie:
+    profiles: ["compare"]
+    image: cowrie/cowrie@sha256:fc0be12a90824fbda8d0b943a1402f23f75c001371b71b4021d7eef5fdbdddb6
+    ports: ["127.0.0.1:2223:2222"]
+    restart: unless-stopped
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    networks: ["cowrie"]
+
+volumes:
+  data:
+
+# One network for each service: none of them can reach another.
+networks:
+  ssh:
+  console:
+  cowrie:

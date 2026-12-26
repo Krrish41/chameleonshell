@@ -1,0 +1,3 @@
+# For benchmarks/run.py only.
+asyncssh>=2.18
+pyyaml>=6

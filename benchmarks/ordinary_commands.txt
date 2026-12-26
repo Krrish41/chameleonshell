@@ -1,0 +1,105 @@
+# Ordinary work on a Linux server. The benchmark counts how many of these lines are rated HIGH or CRITICAL.
+ls -la
+cd /var/www/html
+pwd
+df -h
+free -m
+uptime
+top -b -n 1 | head -20
+ps aux | grep nginx
+sudo apt update
+sudo apt upgrade -y
+sudo apt install htop
+apt list --upgradable
+systemctl status nginx
+sudo systemctl restart nginx
+sudo systemctl reload nginx
+sudo systemctl enable nginx
+nginx -t
+journalctl -u nginx --since today
+tail -f /var/log/nginx/access.log
+tail -100 /var/log/syslog
+grep ERROR /var/log/app/app.log | wc -l
+less /var/log/nginx/error.log
+zcat /var/log/nginx/access.log.2.gz | awk '{print $9}' | sort | uniq -c
+docker ps
+docker ps -a
+docker images
+docker logs --tail 50 redis-cache
+docker compose pull
+docker compose up -d
+docker stats --no-stream
+docker image prune -f
+kubectl get pods
+kubectl get nodes -o wide
+kubectl describe pod checkout-5f7c
+kubectl logs deploy/checkout --tail=100
+kubectl rollout status deploy/checkout
+helm list -A
+git status
+git pull --ff-only
+git log --oneline -10
+git diff HEAD~1
+git checkout main
+npm ci
+npm run build
+npm test
+pip install -r requirements.txt
+python3 manage.py migrate
+python3 -m venv .venv
+. .venv/bin/activate
+vim /etc/nginx/sites-available/default
+nano /etc/hosts
+cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.old
+mkdir -p /srv/app/releases
+ln -s /srv/app/releases/42 /srv/app/current
+chown -R www-data:www-data /srv/app
+chmod 640 /srv/app/config.yml
+mv report.csv archive/
+rm old-report.csv
+rm -r build/
+tar czf /srv/app/logs-2026-11.tar.gz /srv/app/logs
+tar xzf release-42.tar.gz
+unzip release.zip
+rsync -a /srv/app/ /mnt/disk2/app/
+du -sh /var/log
+find /var/log -name '*.gz' -mtime +30
+find . -name '*.py' | xargs wc -l
+crontab -l
+date
+timedatectl
+hostnamectl
+ip addr
+ip route
+ss -tlnp
+ping -c 3 10.0.0.5
+curl -I https://example.com
+curl -s http://localhost:8080/health
+dig example.com
+openssl x509 -in cert.pem -noout -dates
+sudo certbot renew --dry-run
+sudo ufw status
+who
+last -n 5
+id
+whoami
+uname -a
+cat /etc/os-release
+echo $PATH
+export EDITOR=vim
+history | tail -20
+man rsync
+clear
+exit
+psql -c 'select count(*) from orders'
+redis-cli ping
+sudo su -
+passwd
+lsblk
+mount | column -t
+sync
+sudo reboot
+scp report.pdf backup@10.0.0.9:/srv/reports/
+ssh backup@10.0.0.9
+wget https://example.com/release-42.tar.gz
+sha256sum release-42.tar.gz
