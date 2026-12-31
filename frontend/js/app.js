@@ -109,7 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
     badge.textContent = window.csEngine.ready ? "RUNNING" : "STARTING";
     badge.className = "drawer-badge fast";
     output.textContent = "";
+    byId("drawer-copy-btn").hidden = true;
     let quiet = () => {};
+    // Without an answer nothing is found yet, so the animal does not keep the colour of the command before.
+    const unknown = setTimeout(() => { if (window.csSkin && mine === shown) window.csSkin.wait(command); }, 450);
     try {
       let answer = window.csEngine.ready ? null : (await sampleAnswers().catch(() => ({})))[command];
       if (answer) window.csEngine.warm();
@@ -121,6 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
         answer = await window.csEngine.call("execute", command, "both");
       }
       quiet();
+      clearTimeout(unknown);
       shown = Math.max(shown, mine);
       byId("drawer-cmd-badge").textContent = command;
       const { execution, mitre, synthesized_rules: rules } = answer.chameleonshell;
@@ -132,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
       byId("drawer-mitre-val").textContent = mitre.matches.length ? `${mitre.tactic_name}: ${mitre.technique_id} ${mitre.technique_name}` : "No technique matches this command";
       byId("drawer-comp-val").textContent = answer.static.execution.terminal.trim().split("\n")[0] || "(no output)";
       byId("drawer-rule-code").textContent = firstRule(rules) || `No rule: ${rules.reason}`;
+      byId("drawer-copy-btn").hidden = !firstRule(rules);
     } catch (problem) {
       quiet();
       badge.textContent = "NOT AVAILABLE";
@@ -159,7 +164,11 @@ document.addEventListener("DOMContentLoaded", () => {
     byId("probe-result-drawer").parentElement.addEventListener("pointerenter", () => window.csEngine.warm(), { once: true });
     heroInput.addEventListener("focus", () => window.csEngine.warm(), { once: true });
     heroInput.addEventListener("input", () => { if (window.csSkin) window.csSkin.type(heroInput.value); });
-    const fire = () => probe(heroInput.value.trim(), "crimson");
+    const fire = () => {
+      const command = heroInput.value.trim();
+      chips.forEach((chip) => chip.classList.toggle("active", chip.getAttribute("data-cmd") === command));
+      probe(command, "crimson");
+    };
     byId("hero-cmd-fire-btn").addEventListener("click", fire);
     heroInput.addEventListener("keydown", (event) => { if (event.key === "Enter") fire(); });
   }

@@ -5,7 +5,7 @@
  * the pointer shows the notes of the engine instead of the host that an intruder sees.
  * The animal is a set of balls along a few lines (SHAPES). Everything else happens in one shader.
  *
- * window.csSkin: type(text), run(text), answer(result), reveal(on)
+ * window.csSkin: type(text), run(text), wait(text), answer(command, result), reveal(on)
  */
 (function () {
   const canvas = document.getElementById("skin-canvas");
@@ -435,9 +435,15 @@ void main() {
       const shown = Math.min(field.width - 20, 14 + text.length * 8);
       state.prey = [(field.left - box.left + shown) * ratio, (field.top - box.top + field.height / 2) * ratio];
       state.caught = now;
+      state.waiting = null;
       texts.skin = text;
       write.skin();
       draw();
+    },
+    /** There is no answer yet: back to the colour of rest. */
+    wait(text) {
+      const colour = named(text) || COLOURS.rest;
+      if (colour !== state.colour) change(text, colour);
     },
     /** The engine has answered: the colour runs from the mouth to the tail. */
     answer(command, result) {

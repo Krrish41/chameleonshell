@@ -903,6 +903,7 @@ header.site-header * {
   align-items: center;
   justify-content: center;
 }
+.copy-rule-btn[hidden] { display: none; }
 .copy-rule-btn:hover {
   border-color: var(--accent-volt);
   color: var(--accent-volt);
@@ -1641,11 +1642,14 @@ select,
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.probe-chip:hover {
-  background: rgba(212, 255, 0, 0.08);
-  color: var(--accent-volt);
-  border-color: var(--accent-volt);
-  transform: translateY(-1px);
+/* Only with a real pointer: after a tap the style would stay. */
+@media (hover: hover) {
+  .probe-chip:hover {
+    background: rgba(212, 255, 0, 0.08);
+    color: var(--accent-volt);
+    border-color: var(--accent-volt);
+    transform: translateY(-1px);
+  }
 }
 .probe-chip.active {
   background: rgba(212, 255, 0, 0.15);

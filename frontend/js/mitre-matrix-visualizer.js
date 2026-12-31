@@ -24,9 +24,7 @@ class MITREMatrixVisualizer {
         this.renderRule();
       });
     });
-    if (this.copyButton) {
-      this.copyButton.addEventListener("click", () => window.csCopy(this.box.textContent, this.copyButton));
-    }
+    this.copyButton.addEventListener("click", () => window.csCopy(this.box.textContent, this.copyButton));
     try {
       // The build stores the catalogue as a file, so that the matrix does not wait for the engine.
       const data = window.csEngine.hosted
@@ -53,6 +51,7 @@ class MITREMatrixVisualizer {
         chip.textContent = `${id} ${technique.name}`;
         chip.addEventListener("click", () => {
           this.box.textContent = `# ${id} ${technique.name}\n# ${tacticId} ${tactic.name}, weight ${technique.weight}\n\n${technique.description}`;
+          this.copyButton.hidden = true;
         });
         column.appendChild(chip);
       });
@@ -88,6 +87,7 @@ class MITREMatrixVisualizer {
     this.box.textContent = text
       ? `# ${names[this.format]}, ${rule.technique_id} ${rule.technique_name}\n# ${rule.timestamp}, attacker ${rule.attacker_ip}\n\n${text}`
       : `# ${names[this.format]}: no rule for this command\n# ${why}`;
+    this.copyButton.hidden = !text;
   }
 }
 

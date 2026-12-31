@@ -37,48 +37,83 @@ class InteractiveHoneypotLab {
       button.addEventListener("click", () => this.execute(button.getAttribute("data-cmd")));
     });
     const reset = document.getElementById("lab-reset-btn");
-    if (reset) reset.addEventListener("click", () => this.reset(reset));
+    if (reset) reset.addEventListener("click", () => {
+      reset.disabled = true;
+      this.queue = this.queue.then(() => this.reset(reset));
+    });
     const status = document.getElementById("engine-status");
     if (status) window.csEngine.onStatus((text) => { status.textContent = text; });
     if (window.csEngine.hosted) this.treeView.textContent = "Run a command first.";
     else this.refreshTree();
   }
 
-  /** One command after the other, in the order in which they were typed. */
+  /** The command stands on the screen at once. Commands run one after the other, in the order in which they were typed. */
   execute(command) {
     this.history.push(command);
     this.position = this.history.length;
-    this.queue = this.queue.then(() => this.run(command));
+    const places = [[this.engineBody, this.promptLabel], [this.staticBody, this.staticPrompt]].map(([body, prompt]) => {
+      const place = document.createElement("div");
+      body.appendChild(place);
+      while (body.childElementCount > 200) body.firstElementChild.remove();
+      this.append(place, `${prompt.textContent}${command}`, "cmd-echo");
+      return place;
+    });
+    this.showWait();
+    this.toEnd();
+    this.queue = this.queue.then(() => this.run(command, ...places));
     return this.queue;
   }
 
-  async run(command) {
-    this.append(this.engineBody, `${this.promptLabel.textContent}${command}`, "cmd-echo");
-    this.append(this.staticBody, `${this.staticPrompt.textContent}${command}`, "cmd-echo");
-    const wait = window.csEngine.ready ? null : this.append(this.engineBody, "", "meta");
-    const quiet = wait ? window.csEngine.onStatus((text) => { wait.textContent = `[${text}]`; }) : null;
+  /** Below the newest command: what the start of the engine is doing, with the seconds. */
+  showWait() {
+    if (window.csEngine.ready) return;
+    if (this.wait) this.engineBody.appendChild(this.wait);
+    else {
+      this.wait = this.append(this.engineBody, "", "meta");
+      this.quiet = window.csEngine.onStatus((text) => {
+        if (window.csEngine.ready) this.endWait();
+        else this.wait.textContent = `[${text}]`;
+      });
+    }
+  }
+
+  endWait() {
+    if (!this.wait) return;
+    this.wait.remove();
+    this.wait = null;
+    this.quiet();
+  }
+
+  toEnd() {
+    [this.engineBody, this.staticBody].forEach((body) => { body.scrollTop = body.scrollHeight; });
+  }
+
+  async run(command, place, staticPlace) {
+    // A command before this one can have changed the user or the directory.
+    place.firstElementChild.textContent = `${this.promptLabel.textContent}${command}`;
+    this.showWait();
     try {
       const answer = await window.csEngine.call("execute", command, "both");
-      if (wait) { quiet(); wait.remove(); }
+      this.endWait();
       const { execution, mitre, synthesized_rules: rules, prompt } = answer.chameleonshell;
-      this.show(this.engineBody, execution);
+      this.show(place, execution);
       const path = execution.path_taken === "fast_path" ? "deterministic path" : `slow path, ${execution.engine}`;
       const found = mitre.matches.length ? ` // ${mitre.technique_id} ${mitre.technique_name}` : "";
-      this.append(this.engineBody, `[${execution.latency_ms} ms, ${path}]${found}`, "meta");
+      this.append(place, `[${execution.latency_ms} ms, ${path}]${found}`, "meta");
       this.engineTime.textContent = `${execution.latency_ms} ms`;
       this.promptLabel.textContent = prompt;
 
-      this.show(this.staticBody, answer.static.execution);
-      this.append(this.staticBody, `[${answer.static.execution.latency_ms} ms, table]`, "meta");
+      this.show(staticPlace, answer.static.execution);
+      this.append(staticPlace, `[${answer.static.execution.latency_ms} ms, table]`, "meta");
       this.staticTime.textContent = `${answer.static.execution.latency_ms} ms`;
 
       if (window.mitreVisualizer) window.mitreVisualizer.updateTelemetry(mitre, rules);
       await this.refreshTree();
     } catch (problem) {
-      if (wait) { quiet(); wait.remove(); }
-      this.append(this.engineBody, `[${problem.message}]`, "error");
+      this.endWait();
+      this.append(place, `[${problem.message}]`, "error");
     }
-    [this.engineBody, this.staticBody].forEach((body) => { body.scrollTop = body.scrollHeight; });
+    this.toEnd();
   }
 
   show(body, execution) {
@@ -90,17 +125,16 @@ class InteractiveHoneypotLab {
     line.className = `term-line-output ${kind}`;
     line.textContent = text;
     body.appendChild(line);
-    while (body.childElementCount > 600) body.firstElementChild.remove();
     return line;
   }
 
   async reset(button) {
-    button.disabled = true;
     try {
       const state = await window.csEngine.call("reset");
       this.promptLabel.textContent = state.prompt;
       this.append(this.engineBody, "[new host: every file, process and score is back at the start]", "meta");
       this.append(this.staticBody, "[new session]", "meta");
+      this.toEnd();
       await this.refreshTree();
     } catch (problem) {
       this.append(this.engineBody, `[${problem.message}]`, "error");
