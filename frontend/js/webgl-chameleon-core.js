@@ -231,13 +231,14 @@ function initHeroWebGLCore() {
   // Animation loop
   let clock = 0;
   let inView = true;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(container);
   function animate() {
     requestAnimationFrame(animate);
     if (!inView) return;
     clock += 0.02;
 
-    if (!isDragging) {
+    if (!isDragging && !still) {
       // Smooth exponential inertia decay for cursor velocity surge (~1.5s recovery)
       cursorSpinBoost *= 0.952;
       if (cursorSpinBoost < 0.0001) cursorSpinBoost = 0;
@@ -256,14 +257,16 @@ function initHeroWebGLCore() {
       coreGroup.position.y = -currentTiltX * 0.20;
     }
 
-    // Secondary orbits
-    orbitRing.rotation.z += 0.0022;
-    innerLattice.rotation.x -= 0.002;
-    innerLattice.rotation.y += 0.0025;
+    if (!still) {
+      // Secondary orbits
+      orbitRing.rotation.z += 0.0022;
+      innerLattice.rotation.x -= 0.002;
+      innerLattice.rotation.y += 0.0025;
 
-    // Slow pulse of the inner sphere
-    const pulseScale = 1.0 + Math.sin(clock * 2.2) * 0.06;
-    innerMesh.scale.set(pulseScale, pulseScale, pulseScale);
+      // Slow pulse of the inner sphere
+      const pulseScale = 1.0 + Math.sin(clock * 2.2) * 0.06;
+      innerMesh.scale.set(pulseScale, pulseScale, pulseScale);
+    }
 
     // Back to the colours of the mode
     if (coreState.isThreatPulsing) {

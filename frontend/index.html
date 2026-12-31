@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChameleonShell // Autonomous Cloud Deception & Active Threat Defense</title>
+  <title>ChameleonShell // Adaptive Cloud Deception Engine</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/css/styles.css">
-  <meta name="description" content="ChameleonShell is an autonomous cloud deception engine that pairs a persistent virtual host with an optional language model, maps every command to MITRE ATT&CK and writes firewall rules for Snort 3, ModSecurity, nftables and iptables.">
+  <meta name="description" content="ChameleonShell is an SSH honeypot with one virtual cloud host behind every answer. It maps commands to MITRE ATT&CK and writes firewall rules for Snort 3, ModSecurity, nftables and iptables.">
 </head>
 <body>
   <!-- Navigation bar -->
@@ -50,7 +50,7 @@
     <div class="telemetry-ticker-bar" aria-label="Measured results">
       <div class="ticker-label">
         <span class="ticker-pulse-dot"></span>
-        <span>MEASURED RESULTS</span>
+        <span class="ticker-label-text">MEASURED RESULTS</span>
       </div>
       <div class="ticker-track-wrapper">
         <div class="ticker-track" id="telemetry-ticker-track">
@@ -71,13 +71,13 @@
       <div class="container hero-grid">
         <div class="hero-left-col">
           <div class="hero-meta-pill">
-            CHAMELEONSHELL 3.0 // CLOUD DECEPTION AND ACTIVE DEFENSE
+            CHAMELEONSHELL 3.0 // SSH HONEYPOT
           </div>
           <h1 class="hero-title">
             ADAPTIVE CLOUD <span class="highlight-volt">DECEPTION</span> ENGINE.
           </h1>
           <p class="hero-desc">
-            An SSH honeypot that remembers. Every command runs against one virtual host whose files, processes, users and clocks stay consistent, and only commands that the engine does not know go to a language model. Each step is mapped to MITRE ATT&amp;CK and turned into firewall rules.
+            An SSH honeypot that remembers. Every command runs against one virtual host whose files, processes, users and clocks stay consistent. An optional language model can help with programs that the engine does not know. Commands are matched with MITRE ATT&amp;CK, and what a network can see becomes a firewall rule.
           </p>
           <div class="hero-cta-group">
             <a href="/lab" class="btn-primary">OPEN LIVE LAB</a>
@@ -106,7 +106,7 @@
             </div>
             <div class="hero-cmd-input-row">
               <span class="hero-cmd-prompt">ubuntu@ip-172-31-18-42:~$</span>
-              <input type="text" id="hero-cmd-input" class="hero-cmd-field" placeholder="uname -a, ps aux, cat /etc/passwd ..." aria-label="Command for the virtual host" autocomplete="off" spellcheck="false">
+              <input type="text" id="hero-cmd-input" class="hero-cmd-field" placeholder="uname -a" aria-label="Command for the virtual host" autocomplete="off" spellcheck="false">
               <button id="hero-cmd-fire-btn" class="hero-cmd-fire-btn">EXECUTE [ENTER]</button>
             </div>
           </div>
@@ -118,7 +118,7 @@
             <div class="canvas-header-hud">
               <div class="hud-brand-status">
                 <span class="nav-status-dot"></span>
-                <span>CORE RUNTIME // VIRTUAL STATE TREE</span>
+                <span>STATE TREE</span>
               </div>
               <div class="hud-mode-controls">
                 <button class="hud-mode-btn active" data-mode="shield">SHIELD</button>
@@ -143,10 +143,10 @@
           <div class="hero-quick-probes">
             <span class="quick-probes-label">// ONE-CLICK PROBES:</span>
             <div class="quick-probe-chips">
-              <button class="probe-chip" data-cmd="curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/">[01. AWS IMDS]</button>
-              <button class="probe-chip" data-cmd="cat /etc/shadow">[02. /etc/shadow]</button>
-              <button class="probe-chip" data-cmd="find / -perm -4000 2>/dev/null">[03. SUID Root]</button>
-              <button class="probe-chip" data-cmd="uname -a &amp;&amp; uptime">[04. Kernel, Uptime]</button>
+              <button class="probe-chip" data-cmd="curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/">AWS IMDS</button>
+              <button class="probe-chip" data-cmd="cat /etc/shadow">/etc/shadow</button>
+              <button class="probe-chip" data-cmd="find / -perm -4000 2>/dev/null">SUID Root</button>
+              <button class="probe-chip" data-cmd="uname -a &amp;&amp; uptime">Kernel, Uptime</button>
             </div>
           </div>
 
@@ -172,7 +172,7 @@
             </div>
             <div class="drawer-rule-box">
               <span class="drawer-meta-lbl">FIREWALL RULE FOR THIS COMMAND</span>
-              <code id="drawer-rule-code" style="color: var(--accent-emerald); font-size: 0.6875rem; word-break: break-all; display: block; margin-top: 4px;"></code>
+              <code id="drawer-rule-code" style="color: var(--accent-emerald); font-size: var(--size-small); overflow-wrap: anywhere; display: block; margin-top: 4px;"></code>
               <button class="drawer-copy-btn" id="drawer-copy-btn">[COPY RULE]</button>
             </div>
           </div>
@@ -282,7 +282,7 @@
             <div class="kc-preview-col">
               <span class="kc-col-label">FIREWALL RULE</span>
               <pre class="kc-code-block rules" id="kc-rule-display"></pre>
-              <div class="kc-telemetry-badge emerald">SNORT 3 / MODSECURITY / NFTABLES / IPTABLES</div>
+              <div class="kc-telemetry-badge emerald">FOUR RULE FORMATS IN THE LAB</div>
             </div>
           </div>
 
@@ -290,7 +290,7 @@
             <span>THE LIVE LAB RUNS THE SAME ENGINE WITH YOUR OWN COMMANDS</span>
             <div class="kc-action-cluster">
               <button class="kc-copy-rule-btn" id="kc-copy-rule-btn">[COPY RULE]</button>
-              <a href="/lab" class="btn-primary" style="padding: 8px 18px; font-size: 0.75rem;">OPEN THE LIVE LAB &rarr;</a>
+              <a href="/lab" class="btn-primary" style="padding: 8px 18px; font-size: var(--size-small);">OPEN THE LIVE LAB &rarr;</a>
             </div>
           </div>
         </div>
@@ -315,7 +315,7 @@
                 The state tuple S<sub>t</sub>, the shell interpreter of the fast path, the checked slow path, and the way from a command to a rule.
               </p>
             </div>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt);">VIEW ARCHITECTURE &rarr;</span>
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt);">VIEW ARCHITECTURE &rarr;</span>
           </a>
 
           <a href="/benchmarks" class="deliverable-card crosshair">
@@ -326,7 +326,7 @@
                 The same probes and six attack campaigns typed over SSH on ChameleonShell, Cowrie <span data-metric="cowrie.version">3.1.13</span> and a real Ubuntu 22.04 server.
               </p>
             </div>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt);">VIEW BENCHMARKS &rarr;</span>
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt);">VIEW BENCHMARKS &rarr;</span>
           </a>
 
           <a href="/lab" class="deliverable-card crosshair">
@@ -337,7 +337,7 @@
                 Two terminals side by side, the file tree while it changes, the ATT&amp;CK matrix and the rules of every command.
               </p>
             </div>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt);">LAUNCH LIVE LAB &rarr;</span>
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt);">LAUNCH LIVE LAB &rarr;</span>
           </a>
         </div>
       </div>
@@ -347,10 +347,11 @@
   <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-bar">
-      <span>&copy; 2026 ChameleonShell Security Systems</span>
+      <span>ChameleonShell</span>
       <ul class="footer-nav">
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="https://github.com/Krrish41/chameleonshell">Code on GitHub</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
       </ul>
     </div>
   </footer>

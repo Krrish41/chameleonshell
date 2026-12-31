@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
   tacticChips.forEach((chip) => chip.addEventListener("click", () => showRule(chip)));
   if (tacticChips.length) showRule(tacticChips[0]);
 
-  // 11. Cursor, spotlight background and coordinates
+  // 11. Cursor and spotlight background
   function initTacticalCursorAndBackground() {
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -275,19 +275,9 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.appendChild(ambientGlow);
     }
 
-    // B. Mount Fixed Radar Coordinates HUD (Appended to body)
-    let coordHUD = document.getElementById("ambient-cursor-hud");
-    if (!coordHUD && isFinePointer) {
-      coordHUD = document.createElement("div");
-      coordHUD.id = "ambient-cursor-hud";
-      coordHUD.className = "ambient-cursor-hud";
-      coordHUD.innerHTML = '<span class="radar-dot"></span><span id="ambient-coord-val">RADAR: [X: 0000 · Y: 0000] // VST-GRID: ONLINE</span>';
-      document.body.appendChild(coordHUD);
-    }
-
     if (!isFinePointer) return;
 
-    // C. Mount Custom Cursor Reticle (Appended to body)
+    // B. Mount Custom Cursor Reticle (Appended to body)
     let cursorDot = document.getElementById("custom-cursor-dot");
     let cursorRing = document.getElementById("custom-cursor-ring");
     if (!cursorDot) {
@@ -307,8 +297,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let ringY = mouseY;
     let isVisible = false;
 
-    const coordVal = document.getElementById("ambient-coord-val");
-
     window.addEventListener("pointermove", (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -322,13 +310,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // Update ambient spotlight CSS variables on root
       document.documentElement.style.setProperty("--cursor-x", `${mouseX}px`);
       document.documentElement.style.setProperty("--cursor-y", `${mouseY}px`);
-
-      // Update tactical telemetry readout
-      if (coordVal) {
-        const padX = String(Math.round(mouseX)).padStart(4, "0");
-        const padY = String(Math.round(mouseY)).padStart(4, "0");
-        coordVal.textContent = `RADAR: [X: ${padX} · Y: ${padY}] // VST-GRID: ONLINE`;
-      }
     }, { passive: true });
 
     document.addEventListener("mouseleave", () => {

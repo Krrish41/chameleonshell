@@ -39,7 +39,7 @@ class InteractiveHoneypotLab {
     if (reset) reset.addEventListener("click", () => this.reset(reset));
     const status = document.getElementById("engine-status");
     if (status) window.csEngine.onStatus((text) => { status.textContent = text; });
-    if (window.csEngine.hosted) this.treeView.textContent = "The file tree appears with the first command.";
+    if (window.csEngine.hosted) this.treeView.textContent = "Run a command first.";
     else this.refreshTree();
   }
 

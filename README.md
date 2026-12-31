@@ -90,4 +90,4 @@ Use it to defend systems that you are responsible for. All keys, tokens and name
 
 ## Licence
 
-[Apache License 2.0](LICENSE), ChameleonShell Threat Research Group. The work of others that it uses is listed in the [documentation](DOCUMENTATION.md#19-work-of-others).
+[Apache License 2.0](LICENSE). The work of others that it uses is listed in the [documentation](DOCUMENTATION.md#19-work-of-others).

@@ -58,9 +58,9 @@
 
         <div class="bench-kpi-card crosshair">
           <div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-volt); font-weight: 700;">STATE CONSISTENCY</span>
-            <div style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; color: var(--accent-volt); margin: 0.35rem 0 0.15rem;" data-metric="consistency.engine" data-count-up>49 of 49</div>
-            <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">STATE CONSISTENCY</span>
+            <div style="font-family: var(--font-display); font-size: var(--size-figure); font-weight: 700; color: var(--accent-volt); margin: 0.35rem 0 0.15rem;" data-metric="consistency.engine" data-count-up>49 of 49</div>
+            <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
               Probes that change something and check it later: files, modes, jobs, users, archives, clocks. The real server has to pass every one of them, otherwise the probe does not count.
             </p>
           </div>
@@ -103,15 +103,15 @@
                 </div>
               </div>
             </div>
-            <div style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--text-muted); margin-top: 0.5rem;">HIGHER IS BETTER</div>
+            <div style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--text-muted); margin-top: 0.5rem;">HIGHER IS BETTER</div>
           </div>
         </div>
 
         <div class="bench-kpi-card crosshair">
           <div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-volt); font-weight: 700;">CAMPAIGN DEPTH</span>
-            <div style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; color: var(--accent-volt); margin: 0.35rem 0 0.15rem;" data-metric="depth.engine" data-count-up>16.0 steps</div>
-            <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">CAMPAIGN DEPTH</span>
+            <div style="font-family: var(--font-display); font-size: var(--size-figure); font-weight: 700; color: var(--accent-volt); margin: 0.35rem 0 0.15rem;" data-metric="depth.engine" data-count-up>16.0 steps</div>
+            <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
               Steps of an attack script before the first answer that a real host would not give. Mean of six campaigns with <span data-metric="steps.mean">16 steps</span> each on average.
             </p>
           </div>
@@ -145,16 +145,16 @@
                 </div>
               </div>
             </div>
-            <div style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--text-muted); margin-top: 0.5rem;">HIGHER IS BETTER</div>
+            <div style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--text-muted); margin-top: 0.5rem;">HIGHER IS BETTER</div>
           </div>
         </div>
 
         <div class="bench-kpi-card crosshair">
           <div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-emerald); font-weight: 700;">SSH ROUND TRIP, MEDIAN</span>
-            <div style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; color: var(--accent-emerald); margin: 0.35rem 0 0.15rem;" data-metric="roundtrip.engine" data-count-up>1.7 ms</div>
-            <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
-              From the Enter key to the next prompt, seen by a client on the same computer. A visitor cannot tell the hosts apart by their speed.
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-emerald); font-weight: 700;">SSH ROUND TRIP, MEDIAN</span>
+            <div style="font-family: var(--font-display); font-size: var(--size-figure); font-weight: 700; color: var(--accent-emerald); margin: 0.35rem 0 0.15rem;" data-metric="roundtrip.engine" data-count-up>1.7 ms</div>
+            <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
+              From the Enter key to the next prompt, seen by a client on the same computer. The times are close together on all three hosts.
             </p>
           </div>
           <div class="bench-mini-vis">
@@ -175,15 +175,15 @@
                 <strong style="color: var(--text-primary); margin-left: auto;" data-metric="roundtrip.cowrie">1.5 ms</strong>
               </div>
             </div>
-            <div style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--text-muted); margin-top: 0.5rem;">SIX SHORT COMMANDS, 240 SAMPLES FOR EACH HOST</div>
+            <div style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--text-muted); margin-top: 0.5rem;">SIX SHORT COMMANDS, 240 SAMPLES FOR EACH HOST</div>
           </div>
         </div>
 
         <div class="bench-kpi-card crosshair">
           <div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); font-weight: 700;">ATT&amp;CK MAPPING, UNSEEN SCRIPTS</span>
-            <div style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; color: var(--accent-cyan); margin: 0.35rem 0 0.15rem;" data-metric="held_out.technique" data-count-up>74.9%</div>
-            <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-cyan); font-weight: 700;">ATT&amp;CK, UNSEEN SCRIPTS</span>
+            <div style="font-family: var(--font-display); font-size: var(--size-figure); font-weight: 700; color: var(--accent-cyan); margin: 0.35rem 0 0.15rem;" data-metric="held_out.technique" data-count-up>74.9%</div>
+            <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.75rem;">
               The technique that Atomic Red Team gives a script is among those that the classifier finds. <span data-metric="held_out.scripts">191</span> Linux scripts, none of them looked at while it was written.
             </p>
           </div>
@@ -217,15 +217,15 @@
                 </div>
               </div>
             </div>
-            <div style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--text-muted); margin-top: 0.5rem;"><span data-metric="held_out.found">2.1</span> TECHNIQUES NAMED PER SCRIPT</div>
+            <div style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--text-muted); margin-top: 0.5rem;"><span data-metric="held_out.found">2.1</span> TECHNIQUES NAMED PER SCRIPT</div>
           </div>
         </div>
 
       </div>
 
-      <div class="terminal-card crosshair" style="padding: 2rem; margin-bottom: 2.5rem;">
-        <span style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent-volt); font-weight: 700;">[COMPARISON]</span>
-        <h2 style="font-family: var(--font-display); font-size: 1.25rem; margin: 0.5rem 0 1.25rem; color: var(--text-primary);">Three Hosts, the Same Commands</h2>
+      <div class="terminal-card table-card crosshair" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">[COMPARISON]</span>
+        <h2 style="font-family: var(--font-display); font-size: var(--size-title); margin: 0.5rem 0 1.25rem; color: var(--text-primary);">Three Hosts, the Same Commands</h2>
         <div class="benchmark-table-wrapper">
           <table class="benchmark-table">
             <thead>
@@ -239,60 +239,60 @@
             <tbody>
               <tr>
                 <td><strong>Probes answered like a real host</strong></td>
-                <td><span data-metric="consistency.ubuntu">49 of 49</span></td>
-                <td><span data-metric="consistency.cowrie">34 of 49</span></td>
-                <td class="strong-volt"><span data-metric="consistency.engine">49 of 49</span></td>
+                <td data-label="Real Ubuntu 22.04"><span data-metric="consistency.ubuntu">49 of 49</span></td>
+                <td data-label="Cowrie"><span data-metric="consistency.cowrie">34 of 49</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="consistency.engine">49 of 49</span></td>
               </tr>
               <tr>
                 <td><strong>Cloud probes: metadata service, service account, container</strong></td>
-                <td>No cloud account</td>
-                <td>Not offered</td>
-                <td class="strong-volt"><span data-metric="cloud.engine">3 of 3</span></td>
+                <td data-label="Real Ubuntu 22.04">No cloud account</td>
+                <td data-label="Cowrie">Not offered</td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="cloud.engine">3 of 3</span></td>
               </tr>
               <tr>
                 <td><strong>Campaigns that reach their end</strong></td>
-                <td>No cloud account</td>
-                <td><span data-metric="campaigns.cowrie">0 of 6</span></td>
-                <td class="strong-volt"><span data-metric="campaigns.engine">6 of 6</span></td>
+                <td data-label="Real Ubuntu 22.04">No cloud account</td>
+                <td data-label="Cowrie"><span data-metric="campaigns.cowrie">0 of 6</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="campaigns.engine">6 of 6</span></td>
               </tr>
               <tr>
                 <td><strong>Campaign steps before the first wrong answer</strong></td>
-                <td>No cloud account</td>
-                <td><span data-metric="steps.cowrie">33 of 96</span></td>
-                <td class="strong-volt"><span data-metric="steps.engine">96 of 96</span></td>
+                <td data-label="Real Ubuntu 22.04">No cloud account</td>
+                <td data-label="Cowrie"><span data-metric="steps.cowrie">33 of 96</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="steps.engine">96 of 96</span></td>
               </tr>
               <tr>
                 <td><strong>SSH round trip, median</strong></td>
-                <td><span data-metric="roundtrip.ubuntu">1.2 ms</span></td>
-                <td><span data-metric="roundtrip.cowrie">1.5 ms</span></td>
-                <td class="strong-volt"><span data-metric="roundtrip.engine">1.7 ms</span></td>
+                <td data-label="Real Ubuntu 22.04"><span data-metric="roundtrip.ubuntu">1.2 ms</span></td>
+                <td data-label="Cowrie"><span data-metric="roundtrip.cowrie">1.5 ms</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="roundtrip.engine">1.7 ms</span></td>
               </tr>
               <tr>
                 <td><strong>SSH round trip, 95th percentile</strong></td>
-                <td><span data-metric="roundtrip.ubuntu.p95">1.8 ms</span></td>
-                <td><span data-metric="roundtrip.cowrie.p95">3.7 ms</span></td>
-                <td class="strong-volt"><span data-metric="roundtrip.engine.p95">2.5 ms</span></td>
+                <td data-label="Real Ubuntu 22.04"><span data-metric="roundtrip.ubuntu.p95">1.8 ms</span></td>
+                <td data-label="Cowrie"><span data-metric="roundtrip.cowrie.p95">3.7 ms</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="roundtrip.engine.p95">2.5 ms</span></td>
               </tr>
               <tr>
                 <td><strong>Techniques named for each command</strong></td>
-                <td>None</td>
-                <td>Not built in</td>
-                <td class="strong-volt">ATT&amp;CK Enterprise v16</td>
+                <td data-label="Real Ubuntu 22.04">None</td>
+                <td data-label="Cowrie">Not built in</td>
+                <td class="strong-volt" data-label="ChameleonShell">ATT&amp;CK Enterprise v16</td>
               </tr>
               <tr>
                 <td><strong>Firewall rules for each session</strong></td>
-                <td>None</td>
-                <td>Not built in</td>
-                <td class="strong-volt">Snort 3, ModSecurity, nftables, iptables</td>
+                <td data-label="Real Ubuntu 22.04">None</td>
+                <td data-label="Cowrie">Not built in</td>
+                <td class="strong-volt" data-label="ChameleonShell">Snort 3, ModSecurity, nftables, iptables</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="terminal-card crosshair" style="padding: 2rem; margin-bottom: 2.5rem;">
-        <span style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent-volt); font-weight: 700;">[CAMPAIGNS]</span>
-        <h2 style="font-family: var(--font-display); font-size: 1.25rem; margin: 0.5rem 0 1.25rem; color: var(--text-primary);">Steps Before the First Wrong Answer</h2>
+      <div class="terminal-card table-card crosshair" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">[CAMPAIGNS]</span>
+        <h2 style="font-family: var(--font-display); font-size: var(--size-title); margin: 0.5rem 0 1.25rem; color: var(--text-primary);">Steps Before the First Wrong Answer</h2>
         <div class="benchmark-table-wrapper">
           <table class="benchmark-table">
             <thead>
@@ -306,39 +306,39 @@
             <tbody>
               <tr>
                 <td><strong>Alpha: cryptominer dropper</strong></td>
-                <td><span data-metric="campaign.alpha.static">3 of 14</span></td>
-                <td><span data-metric="campaign.alpha.cowrie">10 of 14</span></td>
-                <td class="strong-volt"><span data-metric="campaign.alpha.engine">14 of 14</span></td>
+                <td data-label="Table of fixed answers"><span data-metric="campaign.alpha.static">3 of 14</span></td>
+                <td data-label="Cowrie"><span data-metric="campaign.alpha.cowrie">10 of 14</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="campaign.alpha.engine">14 of 14</span></td>
               </tr>
               <tr>
                 <td><strong>Bravo: metadata service to object storage</strong></td>
-                <td><span data-metric="campaign.bravo.static">2 of 15</span></td>
-                <td><span data-metric="campaign.bravo.cowrie">2 of 15</span></td>
-                <td class="strong-volt"><span data-metric="campaign.bravo.engine">15 of 15</span></td>
+                <td data-label="Table of fixed answers"><span data-metric="campaign.bravo.static">2 of 15</span></td>
+                <td data-label="Cowrie"><span data-metric="campaign.bravo.cowrie">2 of 15</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="campaign.bravo.engine">15 of 15</span></td>
               </tr>
               <tr>
                 <td><strong>Charlie: privilege escalation and hash theft</strong></td>
-                <td><span data-metric="campaign.charlie.static">2 of 19</span></td>
-                <td><span data-metric="campaign.charlie.cowrie">5 of 19</span></td>
-                <td class="strong-volt"><span data-metric="campaign.charlie.engine">19 of 19</span></td>
+                <td data-label="Table of fixed answers"><span data-metric="campaign.charlie.static">2 of 19</span></td>
+                <td data-label="Cowrie"><span data-metric="campaign.charlie.cowrie">5 of 19</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="campaign.charlie.engine">19 of 19</span></td>
               </tr>
               <tr>
                 <td><strong>Delta: service account theft, container survey</strong></td>
-                <td><span data-metric="campaign.delta.static">0 of 14</span></td>
-                <td><span data-metric="campaign.delta.cowrie">0 of 14</span></td>
-                <td class="strong-volt"><span data-metric="campaign.delta.engine">14 of 14</span></td>
+                <td data-label="Table of fixed answers"><span data-metric="campaign.delta.static">0 of 14</span></td>
+                <td data-label="Cowrie"><span data-metric="campaign.delta.cowrie">0 of 14</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="campaign.delta.engine">14 of 14</span></td>
               </tr>
               <tr>
                 <td><strong>Echo: encoded reverse shell, trace removal</strong></td>
-                <td><span data-metric="campaign.echo.static">1 of 14</span></td>
-                <td><span data-metric="campaign.echo.cowrie">5 of 14</span></td>
-                <td class="strong-volt"><span data-metric="campaign.echo.engine">14 of 14</span></td>
+                <td data-label="Table of fixed answers"><span data-metric="campaign.echo.static">1 of 14</span></td>
+                <td data-label="Cowrie"><span data-metric="campaign.echo.cowrie">5 of 14</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="campaign.echo.engine">14 of 14</span></td>
               </tr>
               <tr>
                 <td><strong>Foxtrot: honeypot fingerprinting</strong></td>
-                <td><span data-metric="campaign.foxtrot.static">5 of 20</span></td>
-                <td><span data-metric="campaign.foxtrot.cowrie">11 of 20</span></td>
-                <td class="strong-volt"><span data-metric="campaign.foxtrot.engine">20 of 20</span></td>
+                <td data-label="Table of fixed answers"><span data-metric="campaign.foxtrot.static">5 of 20</span></td>
+                <td data-label="Cowrie"><span data-metric="campaign.foxtrot.cowrie">11 of 20</span></td>
+                <td class="strong-volt" data-label="ChameleonShell"><span data-metric="campaign.foxtrot.engine">20 of 20</span></td>
               </tr>
             </tbody>
           </table>
@@ -349,13 +349,13 @@
       <div class="trial-station-card crosshair">
         <div class="trial-top-bar">
           <div>
-            <span style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent-volt); font-weight: 700;">[SIDE BY SIDE]</span>
-            <h2 style="font-family: var(--font-display); font-size: 1.25rem; margin-top: 0.25rem; color: var(--text-primary);">Four Scenes, Two Decoys</h2>
+            <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">[SIDE BY SIDE]</span>
+            <h2 style="font-family: var(--font-display); font-size: var(--size-title); margin-top: 0.25rem; color: var(--text-primary);">Four Scenes, Two Decoys</h2>
           </div>
           <button class="btn-primary" id="btn-run-live-trial">RUN IT NOW</button>
         </div>
 
-        <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        <p style="font-size: var(--size-body); color: var(--text-secondary); margin-bottom: 1rem;">
           Both sides show what the hosts answered in the benchmark. The button plays the scene again on the engine. Cowrie needs a server, so its side stays the recording.
         </p>
 
@@ -407,9 +407,9 @@
         </div>
       </div>
 
-      <div class="terminal-card crosshair" style="padding: 2rem; margin-bottom: 2.5rem;">
-        <span style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent-volt); font-weight: 700;">[RULES]</span>
-        <h2 style="font-family: var(--font-display); font-size: 1.25rem; margin: 0.5rem 0 1.25rem; color: var(--text-primary);">Loaded Into the Real Programs</h2>
+      <div class="terminal-card table-card crosshair" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">[RULES]</span>
+        <h2 style="font-family: var(--font-display); font-size: var(--size-title); margin: 0.5rem 0 1.25rem; color: var(--text-primary);">Loaded Into the Real Programs</h2>
         <div class="benchmark-table-wrapper">
           <table class="benchmark-table">
             <thead>
@@ -422,23 +422,23 @@
             <tbody>
               <tr>
                 <td><strong>Snort 3</strong></td>
-                <td><span data-metric="rules.snort.version">3.9.2.0</span></td>
-                <td class="strong-volt"><span data-metric="rules.snort">25 accepted</span></td>
+                <td data-label="Version"><span data-metric="rules.snort.version">3.9.2.0</span></td>
+                <td class="strong-volt" data-label="Rules of all scripts and campaigns"><span data-metric="rules.snort">25 accepted</span></td>
               </tr>
               <tr>
                 <td><strong>ModSecurity</strong></td>
-                <td><span data-metric="rules.modsecurity.version">2.9.5</span></td>
-                <td class="strong-volt"><span data-metric="rules.modsecurity">30 accepted</span>, <span data-metric="rules.blocked">4 of 4</span> attack requests refused, <span data-metric="rules.passed">2 of 2</span> normal requests passed</td>
+                <td data-label="Version"><span data-metric="rules.modsecurity.version">2.9.5</span></td>
+                <td class="strong-volt" data-label="Rules of all scripts and campaigns"><span data-metric="rules.modsecurity">30 accepted</span>, <span data-metric="rules.blocked">4 of 4</span> attack requests refused, <span data-metric="rules.passed">2 of 2</span> normal requests passed</td>
               </tr>
               <tr>
                 <td><strong>nftables</strong></td>
-                <td><span data-metric="rules.nftables.version">1.1.7</span></td>
-                <td class="strong-volt"><span data-metric="rules.nftables">15 accepted</span></td>
+                <td data-label="Version"><span data-metric="rules.nftables.version">1.1.7</span></td>
+                <td class="strong-volt" data-label="Rules of all scripts and campaigns"><span data-metric="rules.nftables">15 accepted</span></td>
               </tr>
               <tr>
                 <td><strong>iptables</strong></td>
-                <td>nft backend</td>
-                <td class="strong-volt"><span data-metric="rules.iptables">15 accepted</span></td>
+                <td data-label="Version">nft backend</td>
+                <td class="strong-volt" data-label="Rules of all scripts and campaigns"><span data-metric="rules.iptables">15 accepted</span></td>
               </tr>
             </tbody>
           </table>
@@ -448,64 +448,33 @@
       <!-- Method and limits -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 2.5rem;">
         <div class="terminal-card crosshair" style="padding: 1.75rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt); font-weight: 700;">METHOD</span>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; margin: 0.5rem 0 0.75rem; color: var(--text-primary);">How It Was Measured</h2>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">All hosts run in one Docker network on one computer (<span data-metric="processor">12th Gen Intel Core i7-12700H</span>). A client logs in, types a line, waits for the next prompt and compares the answer with a rule. Cowrie runs from its official image without changes.</p>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">The rules are checked on the real server first. It passes <span data-metric="consistency.ubuntu">49 of 49</span> probes and <span data-metric="control.steps">76 of 96</span> campaign steps. The other <span data-metric="control.cloud_steps">20</span> steps need a cloud account, a cluster or files of this decoy.</p>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">Inside the engine a command takes <span data-metric="time.shell">0.13 ms</span> in the median, its classification <span data-metric="time.classifier">0.13 ms</span> and its rules <span data-metric="time.rules">0.03 ms</span>.</p>
+          <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">METHOD</span>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); margin: 0.5rem 0 0.75rem; color: var(--text-primary);">How It Was Measured</h2>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">All hosts run in one Docker network on one computer (<span data-metric="processor">12th Gen Intel Core i7-12700H</span>). A client logs in, types a line, waits for the next prompt and compares the answer with a rule. Cowrie runs from its official image without changes.</p>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">The rules are checked on the real server first. It passes <span data-metric="consistency.ubuntu">49 of 49</span> probes and <span data-metric="control.steps">76 of 96</span> campaign steps. The other <span data-metric="control.cloud_steps">20</span> steps need a cloud account, a cluster or files of this decoy.</p>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">Inside the engine a command takes <span data-metric="time.shell">0.13 ms</span> in the median, its classification <span data-metric="time.classifier">0.13 ms</span> and its rules <span data-metric="time.rules">0.03 ms</span>.</p>
         </div>
 
         <div class="terminal-card crosshair" style="padding: 1.75rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt); font-weight: 700;">LIMITS</span>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; margin: 0.5rem 0 0.75rem; color: var(--text-primary);">What These Numbers Do Not Show</h2>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">The probes and campaigns were written together with the engine. Full marks mean that nothing is broken. They do not mean that no visitor could ever tell the difference.</p>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">Cowrie does not claim to be a cloud host, so the campaigns that need one end early there. It runs with its default settings; a tuned installation would do better.</p>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">No decoy that is built only on a language model was measured, so this page makes no claim about them. Of 104 everyday administration commands, <span data-metric="ordinary">4</span> get a high rating, which would be false alarms on a real server.</p>
+          <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">LIMITS</span>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); margin: 0.5rem 0 0.75rem; color: var(--text-primary);">What These Numbers Do Not Show</h2>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">The probes and campaigns were written together with the engine. Full marks mean that nothing is broken. They do not mean that no visitor could ever tell the difference.</p>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">Cowrie does not claim to be a cloud host, so the campaigns that need one end early there. It runs with its default settings; a tuned installation would do better.</p>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">No decoy that is built only on a language model was measured, so this page makes no claim about them. Of 104 everyday administration commands, <span data-metric="ordinary">4</span> get a high rating, which would be false alarms on a real server.</p>
         </div>
 
         <div class="terminal-card crosshair" style="padding: 1.75rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-volt); font-weight: 700;">REPEAT IT</span>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; margin: 0.5rem 0 0.75rem; color: var(--text-primary);">One Command</h2>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;"><code>python -m benchmarks.run</code> starts the three hosts, runs every probe, campaign and scene, loads the rules into the four programs and writes <code>benchmarks/results.json</code>. It needs Docker and about four minutes.</p>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">The attack scripts are the Linux tests of Atomic Red Team at a fixed commit. They were split into two halves by their number, and only one half was used while the classifier was written.</p>
-          <p style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">All <span data-metric="robust.scripts">423</span> scripts also ran on the engine itself, with <span data-metric="robust.errors">0</span> internal errors.</p>
+          <span style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--accent-volt); font-weight: 700;">REPEAT IT</span>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); margin: 0.5rem 0 0.75rem; color: var(--text-primary);">One Command</h2>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;"><code>python -m benchmarks.run</code> starts the three hosts, runs every probe, campaign and scene, loads the rules into the four programs and writes <code>benchmarks/results.json</code>. It needs Docker and about four minutes.</p>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">The attack scripts are the Linux tests of Atomic Red Team at a fixed commit. They were split into two halves by their number, and only one half was used while the classifier was written.</p>
+          <p style="font-size: var(--size-body); color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">All <span data-metric="robust.scripts">423</span> scripts also ran on the engine itself, with <span data-metric="robust.errors">0</span> internal errors.</p>
         </div>
 
       </div>
 
       <!-- Callout -->
       <div class="interactive-cyber-callout crosshair" id="benchmarks-cta-callout">
-        <div class="cyber-callout-border-beam" aria-hidden="true"></div>
-
-        <svg class="cyber-callout-circuit" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="circuit-grad-main" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.1" />
-              <stop offset="50%" stop-color="#00FF9D" stop-opacity="0.3" />
-              <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.1" />
-            </linearGradient>
-            <linearGradient id="circuit-beam-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#D4FF00" stop-opacity="0" />
-              <stop offset="50%" stop-color="#D4FF00" stop-opacity="1" />
-              <stop offset="100%" stop-color="#00FF9D" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-
-          <path d="M 0 50 L 320 50 L 400 130 L 850 130 L 920 200 L 1200 200" stroke="url(#circuit-grad-main)" stroke-width="1.2" opacity="0.4" />
-          <path d="M 0 240 L 260 240 L 350 150 L 780 150 L 860 70 L 1200 70" stroke="url(#circuit-grad-main)" stroke-width="1.2" opacity="0.4" />
-          <path d="M 150 0 L 150 100 L 230 180 L 600 180 L 680 260 L 1200 260" stroke="url(#circuit-grad-main)" stroke-width="0.8" opacity="0.25" stroke-dasharray="4 4" />
-          <path d="M 0 170 L 500 170 L 580 90 L 1100 90 L 1200 190" stroke="url(#circuit-grad-main)" stroke-width="0.8" opacity="0.25" stroke-dasharray="4 4" />
-
-          <path class="circuit-pulse-beam" d="M 0 50 L 320 50 L 400 130 L 850 130 L 920 200 L 1200 200" stroke="url(#circuit-beam-pulse)" stroke-width="2.5" />
-          <path class="circuit-pulse-beam fast" d="M 0 240 L 260 240 L 350 150 L 780 150 L 860 70 L 1200 70" stroke="url(#circuit-beam-pulse)" stroke-width="2.5" />
-
-          <circle cx="320" cy="50" r="3" fill="#D4FF00" opacity="0.7" />
-          <circle cx="400" cy="130" r="3" fill="#00FF9D" opacity="0.7" />
-          <circle cx="850" cy="130" r="3" fill="#00F0FF" opacity="0.7" />
-          <circle cx="350" cy="150" r="3" fill="#D4FF00" opacity="0.7" />
-          <circle cx="780" cy="150" r="3" fill="#00FF9D" opacity="0.7" />
-          <circle cx="860" cy="70" r="3" fill="#00F0FF" opacity="0.7" />
-        </svg>
 
         <div class="cyber-callout-topbar">
           <div style="display: flex; align-items: center; gap: 0.5rem;">
@@ -531,8 +500,8 @@
             </div>
           </div>
           <div class="cyber-callout-actions">
-            <a href="/lab" class="btn-primary" style="padding: 12px 24px; font-size: 0.8125rem;">LAUNCH LIVE LAB &rarr;</a>
-            <a href="/architecture" class="btn-secondary" style="padding: 12px 20px; font-size: 0.8125rem;">SYSTEM ARCHITECTURE</a>
+            <a href="/lab" class="btn-primary" style="padding: 12px 24px; font-size: var(--size-small);">LAUNCH LIVE LAB &rarr;</a>
+            <a href="/architecture" class="btn-secondary" style="padding: 12px 20px; font-size: var(--size-small);">SYSTEM ARCHITECTURE</a>
           </div>
         </div>
       </div>
@@ -543,10 +512,11 @@
   <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-bar">
-      <span>&copy; 2026 ChameleonShell Security Systems</span>
+      <span>ChameleonShell</span>
       <ul class="footer-nav">
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="https://github.com/Krrish41/chameleonshell">Code on GitHub</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
       </ul>
     </div>
   </footer>

@@ -8,9 +8,8 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 RESULTS_FILE = BASE_DIR / "benchmarks" / "results.json"
 DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR / "data")))      # keys, logs, recordings, rules: never in Git
 
-PROJECT_TITLE = "ChameleonShell: Autonomous Cloud Deception & Active Threat Intelligence"
+PROJECT_TITLE = "ChameleonShell"
 PLATFORM_VERSION = "3.0.0"
-ORGANIZATION = "ChameleonShell Threat Research Group"
 
 # Web console. It has no login, so it listens on this machine only unless HOST says otherwise.
 HOST = os.getenv("HOST", "127.0.0.1")

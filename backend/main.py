@@ -104,7 +104,7 @@ def lab(request: Request, response: Response) -> DeceptionService:
 
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
-    return {"status": "ok", "system": config.PROJECT_TITLE, "version": config.PLATFORM_VERSION, "organization": config.ORGANIZATION, "engine_status": "ONLINE", "uptime_seconds": round(time.time() - STARTED, 1), "visitors": len(visitors.known)}
+    return {"status": "ok", "system": config.PROJECT_TITLE, "version": config.PLATFORM_VERSION, "engine_status": "ONLINE", "uptime_seconds": round(time.time() - STARTED, 1), "visitors": len(visitors.known)}
 
 
 @app.post("/api/terminal/execute")

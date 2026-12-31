@@ -70,10 +70,10 @@ class MITREMatrixVisualizer {
       const chip = document.getElementById(`tech-chip-${match.technique_id.replace(".", "-")}`);
       if (!chip) return;
       chip.classList.add("active-trigger");
-      if (index === 0) {
-        const row = this.grid;
-        row.scrollTo({ left: chip.offsetLeft - row.offsetLeft - 20, behavior: "smooth" });
-      }
+      const column = chip.parentElement;
+      const within = (inner, outer, side) => inner.getBoundingClientRect()[side] - outer.getBoundingClientRect()[side];
+      column.scrollTop += within(chip, column, "top") - column.firstChild.offsetHeight - 8;
+      if (index === 0) this.grid.scrollLeft += within(column, this.grid, "left");
     });
     this.rules = rules;
     this.renderRule();

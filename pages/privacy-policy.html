@@ -52,24 +52,24 @@
       <p class="section-subheading">This site collects nothing. A ChameleonShell that you run yourself is a honeypot, and a honeypot records its visitors.</p>
       <div class="terminal-card crosshair" style="padding: 2rem; gap: 1.5rem;">
         <section>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; color: var(--text-primary); margin-bottom: 0.5rem;">1. This site</h2>
-          <p style="color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7;">The pages set no cookies, use no analytics and load nothing from other hosts. The lab runs in your browser: what you type is executed there and is not sent anywhere. It is gone when you close or reload the page. The site is hosted on GitHub Pages, which keeps its own technical logs, such as your IP address, under the GitHub privacy statement.</p>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); color: var(--text-primary); margin-bottom: 0.5rem;">1. This site</h2>
+          <p style="color: var(--text-secondary); font-size: var(--size-body); line-height: 1.7;">The pages set no cookies, use no analytics and load nothing from other hosts. The lab runs in your browser: what you type is executed there and is not sent anywhere. It is gone when you close or reload the page. The site is hosted on GitHub Pages, which keeps its own technical logs, such as your IP address, under the GitHub privacy statement.</p>
         </section>
         <section>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; color: var(--text-primary); margin-bottom: 0.5rem;">2. The web console on your own computer</h2>
-          <p style="color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7;">A console that you start yourself sets one cookie, <code>cs_visitor</code>. It holds a random number that keeps your virtual host apart from others, and it is not used for anything else. The virtual host is kept in memory and removed after 30 minutes without a command.</p>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); color: var(--text-primary); margin-bottom: 0.5rem;">2. The web console on your own computer</h2>
+          <p style="color: var(--text-secondary); font-size: var(--size-body); line-height: 1.7;">A console that you start yourself sets one cookie, <code>cs_visitor</code>. It holds a random number that keeps your virtual host apart from others, and it is not used for anything else. The virtual host is kept in memory and removed after 30 minutes without a command.</p>
         </section>
         <section>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; color: var(--text-primary); margin-bottom: 0.5rem;">3. The SSH listener on your own server</h2>
-          <p style="color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7;">It writes the source address, user names, passwords, public key fingerprints, commands, file names and checksums of uploads, and a recording of the terminal to the data folder of that server. Nothing is sent to the makers of ChameleonShell or to anyone else.</p>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); color: var(--text-primary); margin-bottom: 0.5rem;">3. The SSH listener on your own server</h2>
+          <p style="color: var(--text-secondary); font-size: var(--size-body); line-height: 1.7;">It writes the source address, user names, passwords, public key fingerprints, commands, file names and checksums of uploads, and a recording of the terminal to the data folder of that server. Nothing is sent to the makers of ChameleonShell or to anyone else.</p>
         </section>
         <section>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; color: var(--text-primary); margin-bottom: 0.5rem;">4. Language model</h2>
-          <p style="color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7;">The slow path is off unless the operator turns it on. With a local model the commands stay on the computer. With an online model the command and a short description of the virtual host are sent to the provider that the operator has chosen.</p>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); color: var(--text-primary); margin-bottom: 0.5rem;">4. Language model</h2>
+          <p style="color: var(--text-secondary); font-size: var(--size-body); line-height: 1.7;">The slow path is off unless the operator turns it on. With a local model the commands stay on the computer. With an online model the command and a short description of the virtual host are sent to the provider that the operator has chosen.</p>
         </section>
         <section>
-          <h2 style="font-family: var(--font-display); font-size: 1.125rem; color: var(--text-primary); margin-bottom: 0.5rem;">5. Who is responsible</h2>
-          <p style="color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7;">Whoever runs the listener decides what is kept and for how long, and has to follow the law of the place where it runs. Records of attacks can contain personal data.</p>
+          <h2 style="font-family: var(--font-display); font-size: var(--size-title); color: var(--text-primary); margin-bottom: 0.5rem;">5. Who is responsible</h2>
+          <p style="color: var(--text-secondary); font-size: var(--size-body); line-height: 1.7;">Whoever runs the listener decides what is kept and for how long, and has to follow the law of the place where it runs. Records of attacks can contain personal data.</p>
         </section>
       </div>
     </div>
@@ -78,10 +78,11 @@
   <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-bar">
-      <span>&copy; 2026 ChameleonShell Security Systems</span>
+      <span>ChameleonShell</span>
       <ul class="footer-nav">
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="https://github.com/Krrish41/chameleonshell">Code on GitHub</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
       </ul>
     </div>
   </footer>
