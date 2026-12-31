@@ -7,7 +7,7 @@ Builds the published site, and keeps every number in the pages and documents tru
                                                   pages/ and *.md, and record the demo data again
 
 The build stops when a page or document shows a number that is not in results.json. The site has no
-server: the engine is packed into engine/engine.zip and runs in the browser with Pyodide, which is
+server: the engine is packed into engine/engine.pack and runs in the browser with Pyodide, which is
 downloaded once at a fixed version and checked against its SHA-256. If Node is installed, the Python
 files are compiled as well (compile_engine.mjs), and the engine starts about three times faster.
 """
@@ -257,15 +257,15 @@ def build(base: str, out: Path, cache: Path) -> None:
     write(out / ".nojekyll", "")
     engine = out / "engine"
     engine.mkdir()
-    for name in PYODIDE_FILES:
-        shutil.copy(runtime(cache) / name, engine / name)
-    pack_engine(engine / "engine.zip")
+    for name in PYODIDE_FILES:          # download managers take files that end in .zip away from the page
+        shutil.copy(runtime(cache) / name, engine / name.replace(".zip", ".pack"))
+    pack_engine(engine / "engine.pack")
     node = shutil.which("node")
     if node:
         subprocess.run([node, str(ROOT / "scripts" / "compile_engine.mjs"), str(engine)], check=True)
     else:
         print("[NOTE] Node is not installed, so the Python files are not compiled and the engine starts more slowly.")
-    size = (engine / "engine.zip").stat().st_size
+    size = (engine / "engine.pack").stat().st_size
     files = [path for path in out.rglob("*") if path.is_file()]
     print(f"[OK]   {out}: {len(files)} files, {sum(path.stat().st_size for path in files) / 1e6:.1f} MB, engine {size / 1e3:.0f} KB, base path {base}")
 

@@ -1,7 +1,7 @@
 /**
  * Compiles the Python files of the published site once, so that no visitor's browser has to do it at every start.
  *
- *     node scripts/compile_engine.mjs <folder with the Pyodide files and engine.zip>
+ *     node scripts/compile_engine.mjs <folder with the Pyodide files and engine.pack>
  *
  * build_pages.py runs this. Pyodide itself compiles, because bytecode fits only the Python that made it.
  * It also leaves out parts of the standard library that the engine does not use.
@@ -37,10 +37,10 @@ def pack(data, library):
 `;
 
 const { loadPyodide } = await import(pathToFileURL(file("pyodide.mjs")).href);
-const python = await loadPyodide({ indexURL: folder });
+const python = await loadPyodide({ indexURL: folder, stdLibURL: file("python_stdlib.pack") });
 python.runPython(PACK);
 const pack = python.globals.get("pack");
-for (const [name, library] of [["python_stdlib.zip", true], ["engine.zip", false]]) {
+for (const [name, library] of [["python_stdlib.pack", true], ["engine.pack", false]]) {
   const before = readFileSync(file(name));
   const after = pack(python.toPy(new Uint8Array(before)), library).toJs();
   writeFileSync(file(name), after);
