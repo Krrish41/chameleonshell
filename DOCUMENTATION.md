@@ -57,7 +57,7 @@ Nothing a visitor types is ever run on the real machine. The shell is an interpr
 | `backend/telemetry_sandbox/` | Campaigns, terminal recordings, probes and measurements |
 | `backend/service.py`, `backend/main.py`, `backend/config.py` | What the web console can do, its HTTP server, all settings |
 | `benchmarks/` | The full measurement and its results |
-| `frontend/`, `pages/` | The web pages |
+| `frontend/`, `pages/` | The web pages. `frontend/js/skin.js` draws the animal on the home page (WebGL 2, no library) |
 | `scripts/build_pages.py` | Builds the published site and keeps its numbers true |
 
 The engine (`deception_engine`, `mitre_classifier`, `telemetry_sandbox`, `service.py`) needs only the standard library of Python 3.13 or later. FastAPI, Uvicorn and AsyncSSH are needed for the web console and the SSH listener.

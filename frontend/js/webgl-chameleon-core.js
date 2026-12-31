@@ -1,7 +1,8 @@
 /**
  * The 3D core of the home page (Three.js): a geodesic sphere, an inner octahedron and one orbit ring.
  * It turns slowly, speeds up with the cursor, can be dragged and zoomed, and flashes when a probe runs.
- * Nothing is drawn while it is outside the window.
+ * Nothing is drawn while it is outside the window. With reduced motion, or if the processor has to draw,
+ * there is a new picture only when something changed.
  */
 
 let coreState = {
@@ -24,6 +25,13 @@ function initHeroWebGLCore() {
     return;
   }
 
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+  if (!gl) {
+    container.classList.add('no-core');
+    return;
+  }
+
   const w = container.clientWidth || 480;
   const h = container.clientHeight || 420;
 
@@ -31,7 +39,7 @@ function initHeroWebGLCore() {
   const camera = new THREE.PerspectiveCamera(56, w / h, 0.1, 1000);
   camera.position.z = 4.85;
 
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -135,6 +143,7 @@ function initHeroWebGLCore() {
 
   // Drag to rotate
   let isDragging = false;
+  let changed = true;
   let previousDragPos = { x: 0, y: 0 };
   let dragDelta = { x: 0, y: 0 };
 
@@ -150,6 +159,7 @@ function initHeroWebGLCore() {
       dragDelta = { x: dx * 0.005, y: dy * 0.005 };
       coreGroup.rotation.y += dragDelta.x;
       coreGroup.rotation.x += dragDelta.y;
+      changed = true;
       previousDragPos = { x: e.clientX, y: e.clientY };
     }
   }, { passive: true });
@@ -163,6 +173,7 @@ function initHeroWebGLCore() {
     e.preventDefault();
     camera.position.z += e.deltaY * 0.002;
     camera.position.z = Math.min(Math.max(camera.position.z, 3.8), 6.2);
+    changed = true;
   }, { passive: false });
 
   const status = document.getElementById('core-status-text');
@@ -206,6 +217,7 @@ function initHeroWebGLCore() {
 
   window.setCoreMode = function (modeName) {
     coreState.mode = modeName;
+    changed = true;
     if (!coreState.isThreatPulsing) showMode();
     if (modeName === 'canary') {
       outerMat.color.setHex(0xFFAA00);
@@ -231,11 +243,24 @@ function initHeroWebGLCore() {
   // Animation loop
   let clock = 0;
   let inView = true;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  if (/swiftshader|llvmpipe|basic render|software/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '')) still = true;
+  if (!still) {
+    // Time for one picture; reading a pixel waits until all is drawn. The first drawing builds the shaders.
+    const times = [0, 1, 2, 3].map(() => {
+      const start = performance.now();
+      renderer.render(scene, camera);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      return performance.now() - start;
+    });
+    still = Math.min(...times.slice(1)) >= 80;
+  }
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(container);
   function animate() {
     requestAnimationFrame(animate);
-    if (!inView) return;
+    if (!inView || (still && !changed && !coreState.isThreatPulsing)) return;
+    changed = coreState.isThreatPulsing;
     clock += 0.02;
 
     if (!isDragging && !still) {
@@ -293,6 +318,7 @@ function initHeroWebGLCore() {
     camera.aspect = curW / curH;
     camera.updateProjectionMatrix();
     renderer.setSize(curW, curH);
+    changed = true;
   }, { passive: true });
 }
 

@@ -1,5 +1,5 @@
 /**
- * What all pages share: navigation, the 3D core controls, the probe on the home page, the kill chain,
+ * What all pages share: navigation, the 3D core controls, the command on the home page, the kill chain,
  * the side-by-side trial, the architecture widgets and the cursor.
  * Answers come from the engine (engine.js) or from assets/demo.json, which scripts/build_pages.py
  * records from the engine and from the benchmark. Nothing here invents a value.
@@ -55,8 +55,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. 3D core
+  // 4. 3D core: it is loaded when it is almost in view
+  const base = window.__BASE_PATH__ || "";
+  const load = (name) => new Promise((done, fail) => {
+    const script = document.createElement("script");
+    script.src = `${base}/js/${name}`;
+    script.onload = done;
+    script.onerror = fail;
+    document.body.appendChild(script);
+  });
   const modeButtons = document.querySelectorAll(".hud-mode-btn");
+  const coreBox = byId("hero-canvas-container");
+  if (coreBox) {
+    const watcher = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      await load("three.min.js");
+      await load("webgl-chameleon-core.js");
+      const chosen = document.querySelector(".hud-mode-btn.active");
+      if (chosen && window.setCoreMode) window.setCoreMode(chosen.getAttribute("data-mode"));
+    }, { rootMargin: "600px" });
+    watcher.observe(coreBox);
+  }
   modeButtons.forEach((button) => {
     button.addEventListener("click", () => {
       modeButtons.forEach((other) => other.classList.toggle("active", other === button));
@@ -74,7 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
   async function probe(command, kind) {
     if (!command || !drawer) return;
     pulse(kind, command);
-    drawer.classList.add("open");
+    // The tongue catches the command first, then the answer opens.
+    if (window.csSkin) window.csSkin.run(command);
+    setTimeout(() => drawer.classList.add("open"), window.csSkin ? 450 : 0);
     byId("drawer-cmd-badge").textContent = command;
     const badge = byId("drawer-path-badge");
     const output = byId("drawer-output-box");
@@ -90,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const fast = execution.path_taken === "fast_path";
       badge.textContent = `${fast ? "FAST PATH" : "SLOW PATH"} [${execution.latency_ms} ms]`;
       badge.className = `drawer-badge ${fast ? "fast" : "threat"}`;
+      if (window.csSkin) window.csSkin.answer(command, answer.chameleonshell);
       output.textContent = execution.terminal || "(no output)";
       byId("drawer-mitre-val").textContent = mitre.matches.length ? `${mitre.tactic_name}: ${mitre.technique_id} ${mitre.technique_name}` : "No technique matches this command";
       byId("drawer-comp-val").textContent = answer.static.execution.terminal.trim().split("\n")[0] || "(no output)";
@@ -102,17 +125,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  const heroInput = byId("hero-cmd-input");
   const hudProbe = byId("hud-probe-btn");
-  if (hudProbe) hudProbe.addEventListener("click", () => probe("cat /etc/shadow", "canary"));
+  if (hudProbe) hudProbe.addEventListener("click", () => {
+    byId("hero").scrollIntoView();
+    probe("cat /etc/shadow", "canary");
+  });
   const chips = document.querySelectorAll(".probe-chip");
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
       chips.forEach((other) => other.classList.toggle("active", other === chip));
+      heroInput.value = chip.getAttribute("data-cmd");
       probe(chip.getAttribute("data-cmd"), "probe");
     });
   });
-  const heroInput = byId("hero-cmd-input");
   if (heroInput) {
+    heroInput.addEventListener("focus", () => window.csEngine.warm(), { once: true });
+    heroInput.addEventListener("input", () => { if (window.csSkin) window.csSkin.type(heroInput.value); });
     const fire = () => probe(heroInput.value.trim(), "crimson");
     byId("hero-cmd-fire-btn").addEventListener("click", fire);
     heroInput.addEventListener("keydown", (event) => { if (event.key === "Enter") fire(); });
@@ -120,6 +149,38 @@ document.addEventListener("DOMContentLoaded", () => {
   if (drawer) {
     byId("drawer-dismiss-btn").addEventListener("click", () => drawer.classList.remove("open"));
     byId("drawer-copy-btn").addEventListener("click", () => window.csCopy(byId("drawer-rule-code").textContent, byId("drawer-copy-btn")));
+  }
+
+  const reveal = byId("skin-reveal");
+  if (reveal) {
+    reveal.addEventListener("click", () => {
+      const on = reveal.getAttribute("aria-pressed") !== "true";
+      reveal.setAttribute("aria-pressed", String(on));
+      reveal.textContent = on ? "Back to the host" : "Look behind it";
+      if (window.csSkin) window.csSkin.reveal(on);
+      const box = byId("skin-stage").getBoundingClientRect();
+      if (box.top < 60) byId("hero").scrollIntoView();
+    });
+  }
+
+  // One mark for every step of an attack script, from the numbers beside them
+  document.querySelectorAll(".trail-line").forEach((line) => {
+    const [reached, all] = line.querySelector(".trail-count").textContent.split(" of ").map(Number);
+    line.querySelector(".trail-steps").append(...Array.from({ length: all }, (_, step) => {
+      const mark = document.createElement("i");
+      mark.className = step < reached ? "ok" : step === reached ? "wrong" : "";
+      mark.style.setProperty("--step", step);
+      return mark;
+    }));
+  });
+  const trails = document.querySelector(".trails");
+  if (trails) {
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      trails.classList.add("run");
+    }, { threshold: 0.3 });
+    watcher.observe(trails);
   }
 
   // 6. Numbers count up to the value that is written in the page
@@ -141,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 7. Spotlight that follows the cursor on cards
-  document.querySelectorAll(".terminal-card, .trilemma-card, .killchain-preview-card, .deliverable-card, .arch-subsystem-card, .bench-kpi-card, .trial-station-card, .interactive-cyber-callout").forEach((card) => {
+  document.querySelectorAll(".terminal-card, .killchain-preview-card, .arch-subsystem-card, .bench-kpi-card, .trial-station-card, .interactive-cyber-callout").forEach((card) => {
     card.addEventListener("mousemove", (event) => {
       const box = card.getBoundingClientRect();
       card.style.setProperty("--mouse-x", `${event.clientX - box.left}px`);
@@ -340,7 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Interactive Hover Listeners via Event Delegation
     document.addEventListener("mouseover", (e) => {
       const interactiveEl = e.target.closest(
-        'a, button, input, textarea, select, [role="button"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .deliverable-card, .trilemma-card, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
+        'a, button, input, textarea, select, [role="button"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
       );
       if (interactiveEl) {
         cursorRing.classList.add("cursor-hover");
@@ -355,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("mouseout", (e) => {
       const interactiveEl = e.target.closest(
-        'a, button, input, textarea, select, [role="button"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .deliverable-card, .trilemma-card, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
+        'a, button, input, textarea, select, [role="button"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
       );
       if (interactiveEl) {
         cursorRing.classList.remove("cursor-hover");
