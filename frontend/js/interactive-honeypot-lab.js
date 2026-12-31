@@ -20,6 +20,7 @@ class InteractiveHoneypotLab {
 
   init() {
     if (!this.input) return;
+    window.csEngine.early();
     this.input.addEventListener("focus", () => window.csEngine.warm(), { once: true });
     this.input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
@@ -54,8 +55,11 @@ class InteractiveHoneypotLab {
   async run(command) {
     this.append(this.engineBody, `${this.promptLabel.textContent}${command}`, "cmd-echo");
     this.append(this.staticBody, `${this.staticPrompt.textContent}${command}`, "cmd-echo");
+    const wait = window.csEngine.ready ? null : this.append(this.engineBody, "", "meta");
+    const quiet = wait ? window.csEngine.onStatus((text) => { wait.textContent = `[${text}]`; }) : null;
     try {
       const answer = await window.csEngine.call("execute", command, "both");
+      if (wait) { quiet(); wait.remove(); }
       const { execution, mitre, synthesized_rules: rules, prompt } = answer.chameleonshell;
       this.show(this.engineBody, execution);
       const path = execution.path_taken === "fast_path" ? "deterministic path" : `slow path, ${execution.engine}`;
@@ -71,6 +75,7 @@ class InteractiveHoneypotLab {
       if (window.mitreVisualizer) window.mitreVisualizer.updateTelemetry(mitre, rules);
       await this.refreshTree();
     } catch (problem) {
+      if (wait) { quiet(); wait.remove(); }
       this.append(this.engineBody, `[${problem.message}]`, "error");
     }
     [this.engineBody, this.staticBody].forEach((body) => { body.scrollTop = body.scrollHeight; });
@@ -86,6 +91,7 @@ class InteractiveHoneypotLab {
     line.textContent = text;
     body.appendChild(line);
     while (body.childElementCount > 600) body.firstElementChild.remove();
+    return line;
   }
 
   async reset(button) {

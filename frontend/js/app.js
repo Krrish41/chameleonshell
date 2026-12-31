@@ -91,26 +91,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const drawer = byId("probe-result-drawer");
   const firstRule = (rules) => rules.snort3 || rules.modsecurity || rules.nftables || rules.iptables;
 
+  let shown = 0;
+  let samples = null;
+  const sampleAnswers = () => (samples = samples || fetch(`${base}/assets/demo.json`).then((answer) => answer.json()).then((demo) => demo.samples));
+
+  /** A sample command has a recorded answer, so nobody waits for the start of the engine. */
   async function probe(command, kind) {
     if (!command || !drawer) return;
     pulse(kind, command);
     // The tongue catches the command first, then the answer opens.
     if (window.csSkin) window.csSkin.run(command);
     setTimeout(() => drawer.classList.add("open"), window.csSkin ? 450 : 0);
-    byId("drawer-cmd-badge").textContent = command;
+    const mine = ++shown;
     const badge = byId("drawer-path-badge");
     const output = byId("drawer-output-box");
-    badge.textContent = "RUNNING";
+    byId("drawer-cmd-badge").textContent = command;
+    badge.textContent = window.csEngine.ready ? "RUNNING" : "STARTING";
     badge.className = "drawer-badge fast";
     output.textContent = "";
-    let settled = false;
-    window.csEngine.onStatus((text) => { if (!settled) output.textContent = text; });
+    let quiet = () => {};
     try {
-      const answer = await window.csEngine.call("execute", command, "both");
-      settled = true;
+      let answer = window.csEngine.ready ? null : (await sampleAnswers().catch(() => ({})))[command];
+      if (answer) window.csEngine.warm();
+      else {
+        ["drawer-mitre-val", "drawer-comp-val", "drawer-rule-code"].forEach((id) => { byId(id).textContent = "Not known yet"; });
+        quiet = window.csEngine.onStatus((text) => {
+          if (mine === shown) output.textContent = window.csEngine.ready ? "" : `${text}\nThe four sample commands answer at once.`;
+        });
+        answer = await window.csEngine.call("execute", command, "both");
+      }
+      quiet();
+      shown = Math.max(shown, mine);
+      byId("drawer-cmd-badge").textContent = command;
       const { execution, mitre, synthesized_rules: rules } = answer.chameleonshell;
       const fast = execution.path_taken === "fast_path";
-      badge.textContent = `${fast ? "FAST PATH" : "SLOW PATH"} [${execution.latency_ms} ms]`;
+      badge.textContent = execution.latency_ms === undefined ? "RECORDED ANSWER" : `${fast ? "FAST PATH" : "SLOW PATH"} [${execution.latency_ms} ms]`;
       badge.className = `drawer-badge ${fast ? "fast" : "threat"}`;
       if (window.csSkin) window.csSkin.answer(command, answer.chameleonshell);
       output.textContent = execution.terminal || "(no output)";
@@ -118,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
       byId("drawer-comp-val").textContent = answer.static.execution.terminal.trim().split("\n")[0] || "(no output)";
       byId("drawer-rule-code").textContent = firstRule(rules) || `No rule: ${rules.reason}`;
     } catch (problem) {
-      settled = true;
+      quiet();
       badge.textContent = "NOT AVAILABLE";
       badge.className = "drawer-badge threat";
       output.textContent = problem.message;
@@ -140,6 +155,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   if (heroInput) {
+    window.csEngine.early();
+    byId("probe-result-drawer").parentElement.addEventListener("pointerenter", () => window.csEngine.warm(), { once: true });
     heroInput.addEventListener("focus", () => window.csEngine.warm(), { once: true });
     heroInput.addEventListener("input", () => { if (window.csSkin) window.csSkin.type(heroInput.value); });
     const fire = () => probe(heroInput.value.trim(), "crimson");

@@ -8,7 +8,8 @@ Builds the published site, and keeps every number in the pages and documents tru
 
 The build stops when a page or document shows a number that is not in results.json. The site has no
 server: the engine is packed into engine/engine.zip and runs in the browser with Pyodide, which is
-downloaded once at a fixed version and checked against its SHA-256.
+downloaded once at a fixed version and checked against its SHA-256. If Node is installed, the Python
+files are compiled as well (compile_engine.mjs), and the engine starts about three times faster.
 """
 import argparse
 import datetime
@@ -18,6 +19,7 @@ import io
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tarfile
 import urllib.request
@@ -148,6 +150,28 @@ RULE_EXAMPLES = {
 }
 
 
+def record_samples() -> Dict[str, Any]:
+    """The answers to the sample commands of the home page, each on a new host. The page shows them until the engine runs."""
+    from backend.service import DeceptionService
+    samples = {}
+    for command in sample_commands():
+        answer = DeceptionService("sample").execute(command, "both")
+        run, record, rules = (answer["chameleonshell"][name] for name in ("execution", "mitre", "synthesized_rules"))
+        samples[command] = {
+            "chameleonshell": {
+                "execution": {name: run[name] for name in ("terminal", "exit_code", "path_taken")},
+                "mitre": {**{name: record[name] for name in ("tactic_name", "technique_id", "technique_name")}, "matches": [match["technique_id"] for match in record["matches"]]},
+                "synthesized_rules": {name: rules[name] for name in ("snort3", "modsecurity", "nftables", "iptables", "reason")},
+            },
+            "static": {"execution": {"terminal": answer["static"]["execution"]["terminal"]}},
+        }
+    return samples
+
+
+def sample_commands() -> List[str]:
+    return [html.unescape(command) for command in re.findall(r'class="probe-chip" data-cmd="([^"]+)"', (FRONTEND / "index.html").read_text(encoding="utf-8"))]
+
+
 def record_demo(results: Dict[str, Any]) -> Dict[str, Any]:
     """What the pages show without a running engine: one session, three rules and the four recorded scenes."""
     from backend.mitre_classifier import ActiveDefenseRuleSynthesizer, MITRESequenceProfiler
@@ -167,7 +191,7 @@ def record_demo(results: Dict[str, Any]) -> Dict[str, Any]:
         for step in results["hosts"]["chameleonshell"]["scenarios"][key]:
             count += ActiveDefenseRuleSynthesizer.synthesize_rules(profiler.classify_command(step["command"], "203.0.113.4"))["rule_count"]
         scenes[key] = {"title": title, "source": "Recorded over SSH", "rules": f"{count} rule{'' if count == 1 else 's'}", **{name: results["hosts"][name]["scenarios"][key] for name in ("chameleonshell", "cowrie")}}
-    return {"killchain": chain, "rules": examples, "scenarios": scenes}
+    return {"killchain": chain, "rules": examples, "samples": record_samples(), "scenarios": scenes}
 
 
 # ---------------------------------------------------------------- site
@@ -188,14 +212,13 @@ def runtime(cache: Path) -> Path:
     return folder
 
 
-def pack_engine(target: Path) -> int:
+def pack_engine(target: Path) -> None:
     """The Python packages of the engine, without the parts that need a server."""
     with zipfile.ZipFile(target, "w") as packed:
         for path in sorted((ROOT / "backend").rglob("*.py")):
             if path.name not in SERVER_ONLY:
                 entry = zipfile.ZipInfo(path.relative_to(ROOT).as_posix(), (2026, 1, 1, 0, 0, 0))
                 packed.writestr(entry, path.read_bytes(), zipfile.ZIP_DEFLATED, 9)
-    return target.stat().st_size
 
 
 def publish(text: str, base: str) -> str:
@@ -217,6 +240,8 @@ def build(base: str, out: Path, cache: Path) -> None:
     stale = [path.name for path in sources() if fill(path.read_text(encoding="utf-8"), values, path.name) != path.read_text(encoding="utf-8")]
     if stale:
         raise SystemExit(f"[FAIL] {', '.join(stale)}: numbers differ from benchmarks/results.json. Run: python scripts/build_pages.py --refresh")
+    if set(sample_commands()) != set(json.loads(DEMO.read_text(encoding="utf-8"))["samples"]):
+        raise SystemExit("[FAIL] assets/demo.json does not have the answers to the sample commands. Run: python scripts/build_pages.py --refresh")
     if out.exists():
         shutil.rmtree(out)
     for folder in ("css", "js", "assets"):
@@ -234,7 +259,13 @@ def build(base: str, out: Path, cache: Path) -> None:
     engine.mkdir()
     for name in PYODIDE_FILES:
         shutil.copy(runtime(cache) / name, engine / name)
-    size = pack_engine(engine / "engine.zip")
+    pack_engine(engine / "engine.zip")
+    node = shutil.which("node")
+    if node:
+        subprocess.run([node, str(ROOT / "scripts" / "compile_engine.mjs"), str(engine)], check=True)
+    else:
+        print("[NOTE] Node is not installed, so the Python files are not compiled and the engine starts more slowly.")
+    size = (engine / "engine.zip").stat().st_size
     files = [path for path in out.rglob("*") if path.is_file()]
     print(f"[OK]   {out}: {len(files)} files, {sum(path.stat().st_size for path in files) / 1e6:.1f} MB, engine {size / 1e3:.0f} KB, base path {base}")
 

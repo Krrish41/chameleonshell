@@ -445,7 +445,7 @@ void main() {
       const rule = rules.snort3 || rules.modsecurity || rules.nftables || rules.iptables;
       const kind = execution.path_taken !== "fast_path" ? "slow" : rule ? "rule" : mitre.matches.length ? "technique" : "none";
       texts.wall += `\n$ ${command}\n${execution.terminal}`;
-      texts.truth += `\n${note({ command, path: `${execution.path_taken}, exit code ${execution.exit_code}, ${execution.latency_ms} ms`, technique: mitre.matches.length ? `${mitre.technique_id} ${mitre.technique_name}` : "none", rule: rule || `none (${rules.reason})` })}`;
+      texts.truth += `\n${note({ command, path: `${execution.path_taken}, exit code ${execution.exit_code}, ${execution.latency_ms === undefined ? "recorded" : `${execution.latency_ms} ms`}`, technique: mitre.matches.length ? `${mitre.technique_id} ${mitre.technique_name}` : "none", rule: rule || `none (${rules.reason})` })}`;
       write.wall();
       write.truth();
       const go = () => change(command, named(command) || COLOURS[kind]);

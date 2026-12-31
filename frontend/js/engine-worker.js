@@ -7,17 +7,20 @@ import { loadPyodide } from "../engine/pyodide.mjs";
 const folder = new URL("../engine/", import.meta.url).href;
 
 async function prepare() {
-  const python = await loadPyodide({ indexURL: folder });
-  const packed = await fetch(folder + "engine.zip");
-  if (!packed.ok) throw new Error(`engine.zip: ${packed.status}`);
-  python.unpackArchive(await packed.arrayBuffer(), "zip");
+  const files = fetch(folder + "engine.zip").then((answer) => {
+    if (!answer.ok) throw new Error(`engine.zip: ${answer.status}`);
+    return answer.arrayBuffer();
+  });
+  const [python, packed] = await Promise.all([loadPyodide({ indexURL: folder }), files]);
+  self.postMessage({ step: "Python runs, the engine is starting" });
+  python.unpackArchive(packed, "zip");
   const call = python.runPython("from backend.service import call\ncall");
-  self.postMessage({ status: "The engine runs in this browser. Nothing you type leaves this page." });
+  self.postMessage({ ready: true });
   return call;
 }
 
 const ready = prepare();
-ready.catch((problem) => self.postMessage({ status: `The engine could not be loaded: ${problem.message}` }));
+ready.catch((problem) => self.postMessage({ failed: `The engine could not be loaded: ${problem.message}` }));
 
 self.onmessage = async ({ data }) => {
   try {

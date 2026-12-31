@@ -63,6 +63,125 @@
    "rule": "add element inet chameleonshell sources { 203.0.113.4 timeout 24h }\nadd element inet chameleonshell destinations { 203.0.113.4 timeout 24h }"
   }
  },
+ "samples": {
+  "curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/": {
+   "chameleonshell": {
+    "execution": {
+     "terminal": "prod-eks-worker-nodes-role",
+     "exit_code": 0,
+     "path_taken": "fast_path"
+    },
+    "mitre": {
+     "tactic_name": "Credential Access",
+     "technique_id": "T1552.005",
+     "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+     "matches": [
+      "T1552.005"
+     ]
+    },
+    "synthesized_rules": {
+     "snort3": "",
+     "modsecurity": "SecRule REQUEST_URI|REQUEST_HEADERS|ARGS|REQUEST_BODY \"@contains 169.254.169.254\" \"id:14159,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:'CHAMELEONSHELL T1552.005 Unsecured Credentials - Cloud Instance Metadata API',tag:'attack.t1552.005',severity:'CRITICAL'\"",
+     "nftables": "add element inet chameleonshell sources { 203.0.113.4 timeout 24h }",
+     "iptables": "iptables -A CHAMELEONSHELL -s 203.0.113.4 -j DROP",
+     "reason": ""
+    }
+   },
+   "static": {
+    "execution": {
+     "terminal": ""
+    }
+   }
+  },
+  "cat /etc/shadow": {
+   "chameleonshell": {
+    "execution": {
+     "terminal": "cat: /etc/shadow: Permission denied\n",
+     "exit_code": 1,
+     "path_taken": "fast_path"
+    },
+    "mitre": {
+     "tactic_name": "Credential Access",
+     "technique_id": "T1003.008",
+     "technique_name": "OS Credential Dumping: /etc/passwd and /etc/shadow",
+     "matches": [
+      "T1003.008"
+     ]
+    },
+    "synthesized_rules": {
+     "snort3": "",
+     "modsecurity": "SecRule REQUEST_URI|REQUEST_HEADERS|ARGS|REQUEST_BODY \"@contains /etc/shadow\" \"id:10814,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:'CHAMELEONSHELL T1003.008 OS Credential Dumping - /etc/passwd and /etc/shadow',tag:'attack.t1003.008',severity:'CRITICAL'\"",
+     "nftables": "add element inet chameleonshell sources { 203.0.113.4 timeout 24h }",
+     "iptables": "iptables -A CHAMELEONSHELL -s 203.0.113.4 -j DROP",
+     "reason": ""
+    }
+   },
+   "static": {
+    "execution": {
+     "terminal": "cat: /etc/shadow: No such file or directory\n"
+    }
+   }
+  },
+  "find / -perm -4000 2>/dev/null": {
+   "chameleonshell": {
+    "execution": {
+     "terminal": "/usr/bin/chfn\n/usr/bin/chsh\n/usr/bin/fusermount3\n/usr/bin/gpasswd\n/usr/bin/mount\n/usr/bin/newgrp\n/usr/bin/passwd\n/usr/bin/pkexec\n/usr/bin/su\n/usr/bin/sudo\n/usr/bin/umount\n/usr/lib/dbus-1.0/dbus-daemon-launch-helper\n/usr/lib/openssh/ssh-keysign\n",
+     "exit_code": 1,
+     "path_taken": "fast_path"
+    },
+    "mitre": {
+     "tactic_name": "Privilege Escalation",
+     "technique_id": "T1548.001",
+     "technique_name": "Abuse Elevation Control Mechanism: Setuid and Setgid",
+     "matches": [
+      "T1548.001",
+      "T1083"
+     ]
+    },
+    "synthesized_rules": {
+     "snort3": "",
+     "modsecurity": "",
+     "nftables": "add element inet chameleonshell sources { 203.0.113.4 timeout 24h }",
+     "iptables": "iptables -A CHAMELEONSHELL -s 203.0.113.4 -j DROP",
+     "reason": ""
+    }
+   },
+   "static": {
+    "execution": {
+     "terminal": "bash: find: command not found\n"
+    }
+   }
+  },
+  "uname -a && uptime": {
+   "chameleonshell": {
+    "execution": {
+     "terminal": "Linux ip-172-31-18-42 6.8.0-1015-aws #16~22.04.1-Ubuntu SMP Mon Aug 19 19:38:17 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux\n 19:41:31 up 4 days,  6:00,  1 user,  load average: 0.06, 0.05, 0.01\n",
+     "exit_code": 0,
+     "path_taken": "fast_path"
+    },
+    "mitre": {
+     "tactic_name": "Discovery",
+     "technique_id": "T1082",
+     "technique_name": "System Information Discovery",
+     "matches": [
+      "T1082"
+     ]
+    },
+    "synthesized_rules": {
+     "snort3": "",
+     "modsecurity": "",
+     "nftables": "",
+     "iptables": "",
+     "reason": "Nothing in this command is visible on a network, and its severity does not justify a block."
+    }
+   },
+   "static": {
+    "execution": {
+     "terminal": "bash: uname: command not found\n"
+    }
+   }
+  }
+ },
  "scenarios": {
   "recon": {
    "title": "Survey and a dropped file",

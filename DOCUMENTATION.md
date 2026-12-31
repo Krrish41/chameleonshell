@@ -328,7 +328,7 @@ The rules of the campaigns, of the attack scripts and of commands that try to br
 
 ## 14. The published site
 
-<https://krrish41.github.io/chameleonshell/> has no server. `scripts/build_pages.py` packs the engine into `engine/engine.zip`, and the browser runs it with [Pyodide](https://pyodide.org), a Python for the browser that is served from the same site. The lab is therefore the same code as the SSH listener, and nothing typed there leaves the browser.
+<https://krrish41.github.io/chameleonshell/> has no server. `scripts/build_pages.py` packs the engine into `engine/engine.zip`, and the browser runs it with [Pyodide](https://pyodide.org), a Python for the browser that is served from the same site. The lab is therefore the same code as the SSH listener, and nothing typed there leaves the browser. If Node is installed, the build compiles the Python files with `scripts/compile_engine.mjs`, so that a browser does not have to do it at every start. On a computer the engine starts when the page is loaded, on a phone with the first tap into the command line. Until it runs, the four sample commands of the home page show an answer that was recorded from the engine at the build, marked as `RECORDED ANSWER`.
 
 ```bash
 python scripts/build_pages.py                 # _site/ for /chameleonshell/
