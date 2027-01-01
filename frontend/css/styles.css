@@ -483,7 +483,7 @@ header.site-header * {
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--size-small);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   border: 1px solid var(--border-subtle);
   cursor: pointer;
@@ -996,6 +996,7 @@ header.site-header * {
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--size-small);
+  font-weight: 700;
   padding: 0.6rem 1rem;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -1860,6 +1861,7 @@ select,
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--size-small);
+  font-weight: 700;
   padding: 3px 12px;
   margin-top: 0.65rem;
   cursor: pointer;
@@ -1977,6 +1979,7 @@ select,
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--size-small);
+  font-weight: 700;
   padding: 6px 10px;
   cursor: pointer;
   border-radius: 2px;
@@ -2107,6 +2110,7 @@ select,
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--size-small);
+  font-weight: 700;
   padding: 6px 12px;
   white-space: nowrap;
   cursor: pointer;

@@ -411,13 +411,16 @@ document.addEventListener("DOMContentLoaded", () => {
       cursorRing.style.opacity = "1";
     });
 
-    // Smooth Fluid Animation Loop (60/120fps hardware accelerated)
-    function renderCursor() {
+    // The ring follows the pointer: 22 % of the way in a sixtieth of a second, on every screen
+    let last = performance.now();
+    function renderCursor(time) {
+      const share = 1 - Math.pow(0.78, Math.max(0, time - last) * 0.06);
+      last = time;
       if (isVisible) {
         cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
 
-        ringX += (mouseX - ringX) * 0.22;
-        ringY += (mouseY - ringY) * 0.22;
+        ringX += (mouseX - ringX) * share;
+        ringY += (mouseY - ringY) * share;
         cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       }
       requestAnimationFrame(renderCursor);

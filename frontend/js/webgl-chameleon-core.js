@@ -112,10 +112,11 @@ function initHeroWebGLCore() {
   const innerMesh = new THREE.Mesh(innerGeo, innerMat);
   coreGroup.add(innerMesh);
 
-  // 6. Interaction State & Continuous Rotation Mechanics
-  const baseRotationY = 0.0024; // Smooth, continuous baseline drift
+  // 6. Rotation. All speeds are for a sixtieth of a second; animate() multiplies them by the time that has passed.
+  const baseRotationY = 0.0024;
   const baseRotationX = 0.0008;
   let cursorSpinBoost = 0;
+  let cursorWay = 0; // pixels since the last picture
   let lastMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   let targetTiltX = 0;
   let targetTiltY = 0;
@@ -126,15 +127,8 @@ function initHeroWebGLCore() {
   window.addEventListener('pointermove', (e) => {
     const dx = e.clientX - lastMouse.x;
     const dy = e.clientY - lastMouse.y;
-    const dist = Math.hypot(dx, dy);
+    cursorWay += Math.hypot(dx, dy);
     lastMouse = { x: e.clientX, y: e.clientY };
-
-    if (dist > 1.0) {
-      // Capped, so that the wireframe never blurs
-      const impulse = Math.min(dist * 0.00022, 0.0035);
-      cursorSpinBoost += impulse;
-      cursorSpinBoost = Math.min(cursorSpinBoost, 0.022); // Optimal ceiling (~4.3s / revolution at peak)
-    }
 
     // Tilt towards the cursor
     targetTiltX = (e.clientY / window.innerHeight - 0.5) * 0.22;
@@ -257,36 +251,43 @@ function initHeroWebGLCore() {
     still = Math.min(...times.slice(1)) >= 80;
   }
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(container);
-  function animate() {
+  let last = performance.now();
+  function animate(time) {
     requestAnimationFrame(animate);
+    // Time since the last picture in sixtieths of a second: 1 at 60 pictures a second, 0.17 at 360
+    const passed = Math.max(0, Math.min(time - last, 50)) * 0.06;
+    last = time;
+    const way = cursorWay;
+    cursorWay = 0;
     if (!inView || (still && !changed && !coreState.isThreatPulsing)) return;
     changed = coreState.isThreatPulsing;
-    clock += 0.02;
+    clock += 0.02 * passed;
 
+    if (!still && way > passed) {
+      // The cursor speeds the core up. Capped, so that the wireframe never blurs
+      cursorSpinBoost = Math.min(cursorSpinBoost + Math.min(way * 0.00022, 0.0035 * passed), 0.022);
+    }
     if (!isDragging && !still) {
-      // Smooth exponential inertia decay for cursor velocity surge (~1.5s recovery)
-      cursorSpinBoost *= 0.952;
+      // The push of the cursor fades in about 1.5 seconds
+      cursorSpinBoost *= Math.pow(0.952, passed);
       if (cursorSpinBoost < 0.0001) cursorSpinBoost = 0;
 
-      // Rotate continuously: baseline speed at rest, dynamic kinetic acceleration on mouse move
-      const activeSpeedY = baseRotationY + cursorSpinBoost;
-      const activeSpeedX = baseRotationX + cursorSpinBoost * 0.3;
-
-      coreGroup.rotation.y += activeSpeedY;
-      coreGroup.rotation.x += activeSpeedX;
+      coreGroup.rotation.y += (baseRotationY + cursorSpinBoost) * passed;
+      coreGroup.rotation.x += (baseRotationX + cursorSpinBoost * 0.3) * passed;
 
       // Parallax damping
-      currentTiltX += (targetTiltX - currentTiltX) * 0.035;
-      currentTiltY += (targetTiltY - currentTiltY) * 0.035;
+      const share = 1 - Math.pow(0.965, passed);
+      currentTiltX += (targetTiltX - currentTiltX) * share;
+      currentTiltY += (targetTiltY - currentTiltY) * share;
       coreGroup.position.x = currentTiltY * 0.20;
       coreGroup.position.y = -currentTiltX * 0.20;
     }
 
     if (!still) {
       // Secondary orbits
-      orbitRing.rotation.z += 0.0022;
-      innerLattice.rotation.x -= 0.002;
-      innerLattice.rotation.y += 0.0025;
+      orbitRing.rotation.z += 0.0022 * passed;
+      innerLattice.rotation.x -= 0.002 * passed;
+      innerLattice.rotation.y += 0.0025 * passed;
 
       // Slow pulse of the inner sphere
       const pulseScale = 1.0 + Math.sin(clock * 2.2) * 0.06;
@@ -295,7 +296,7 @@ function initHeroWebGLCore() {
 
     // Back to the colours of the mode
     if (coreState.isThreatPulsing) {
-      coreState.threatDecay -= 0.015;
+      coreState.threatDecay -= 0.015 * passed;
       if (coreState.threatDecay <= 0) {
         coreState.isThreatPulsing = false;
         outerMat.color.setHex(coreState.mode === 'canary' ? 0xFFAA00 : 0xD4FF00);
@@ -308,7 +309,7 @@ function initHeroWebGLCore() {
 
     renderer.render(scene, camera);
   }
-  animate();
+  requestAnimationFrame(animate);
 
   // Responsive resize
   window.addEventListener('resize', () => {
