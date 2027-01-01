@@ -312,7 +312,6 @@ header.site-header {
   background: rgba(7, 8, 10, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid #1A1E26;
   box-sizing: border-box;
   display: flex;
   align-items: center;
