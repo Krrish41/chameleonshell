@@ -183,14 +183,17 @@
               Run every command of a campaign and light up the techniques it uses:
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
-              <select id="campaign-select-list" aria-label="Campaign" style="flex: 1 1 100%; min-width: 0; text-overflow: ellipsis; background: var(--bg-graphite); border: 1px solid var(--border-hairline); color: var(--text-primary); font-family: var(--font-mono); font-size: var(--size-small); padding: 0.6rem;">
-                <option value="alpha" data-metric="option.alpha">Campaign Alpha: Cryptominer Dropper (15 commands)</option>
-                <option value="bravo" data-metric="option.bravo">Campaign Bravo: Instance Metadata to Object Storage (16 commands)</option>
-                <option value="charlie" data-metric="option.charlie">Campaign Charlie: Privilege Escalation and Hash Theft (20 commands)</option>
-                <option value="delta" data-metric="option.delta">Campaign Delta: Service Account Theft and Container Survey (15 commands)</option>
-                <option value="echo" data-metric="option.echo">Campaign Echo: Encoded Reverse Shell and Trace Removal (15 commands)</option>
-                <option value="foxtrot" data-metric="option.foxtrot">Campaign Foxtrot: Honeypot Fingerprinting (21 commands)</option>
-              </select>
+              <div class="choice" id="campaign-select-list">
+                <div class="choice-field" role="combobox" tabindex="0" aria-label="Campaign" aria-haspopup="listbox" aria-expanded="false" aria-controls="campaign-options"><span data-metric="option.alpha">Campaign Alpha: Cryptominer Dropper (15 commands)</span></div>
+                <ul class="choice-options" id="campaign-options" role="listbox" aria-label="Campaign" hidden>
+                  <li role="option" aria-selected="true" data-value="alpha" data-metric="option.alpha">Campaign Alpha: Cryptominer Dropper (15 commands)</li>
+                  <li role="option" aria-selected="false" data-value="bravo" data-metric="option.bravo">Campaign Bravo: Instance Metadata to Object Storage (16 commands)</li>
+                  <li role="option" aria-selected="false" data-value="charlie" data-metric="option.charlie">Campaign Charlie: Privilege Escalation and Hash Theft (20 commands)</li>
+                  <li role="option" aria-selected="false" data-value="delta" data-metric="option.delta">Campaign Delta: Service Account Theft and Container Survey (15 commands)</li>
+                  <li role="option" aria-selected="false" data-value="echo" data-metric="option.echo">Campaign Echo: Encoded Reverse Shell and Trace Removal (15 commands)</li>
+                  <li role="option" aria-selected="false" data-value="foxtrot" data-metric="option.foxtrot">Campaign Foxtrot: Honeypot Fingerprinting (21 commands)</li>
+                </ul>
+              </div>
               <button class="btn-primary" id="run-campaign-btn">EXECUTE</button>
             </div>
             <div id="campaign-run-status" style="font-family: var(--font-mono); font-size: var(--size-small); color: var(--text-muted);">
@@ -274,6 +277,7 @@
   <script src="/js/engine.js"></script>
   <script src="/js/interactive-honeypot-lab.js"></script>
   <script src="/js/mitre-matrix-visualizer.js"></script>
+  <script src="/js/choice-list.js"></script>
   <script src="/js/soc-session-replay.js"></script>
   <script src="/js/app.js"></script>
 </body>

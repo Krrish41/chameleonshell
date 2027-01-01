@@ -3,7 +3,7 @@
  */
 class SOCSessionReplay {
   constructor() {
-    this.list = document.getElementById("campaign-select-list");
+    this.list = new window.ChoiceList(document.getElementById("campaign-select-list"));
     this.runButton = document.getElementById("run-campaign-btn");
     this.status = document.getElementById("campaign-run-status");
     this.screen = document.getElementById("replay-terminal-display");
@@ -17,7 +17,7 @@ class SOCSessionReplay {
 
     this.runButton.addEventListener("click", () => this.runCampaign());
     this.playButton.addEventListener("click", () => (this.playing ? this.pause() : this.play()));
-    this.list.addEventListener("change", () => this.stop());
+    this.list.root.addEventListener("change", () => this.stop());
   }
 
   say(text, colour) {
@@ -27,7 +27,7 @@ class SOCSessionReplay {
 
   async runCampaign() {
     this.runButton.disabled = true;
-    this.say(`[RUNNING] ${this.list.selectedOptions[0].textContent}`, "volt");
+    this.say(`[RUNNING] ${this.list.text}`, "volt");
     try {
       const result = await window.csEngine.call("run_campaign", this.list.value);
       const tactics = Object.values(result.tactics_distribution).filter((count) => count > 0).length;

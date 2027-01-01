@@ -112,7 +112,7 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body, a, button, input, textarea, select, [role="button"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip {
+  body, a, button, input, textarea, [role="button"], [role="combobox"], [role="option"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip {
     cursor: none !important;
   }
   #custom-cursor-dot,
@@ -715,6 +715,106 @@ header.site-header * {
   color: var(--accent-volt);
 }
 
+/* A list to choose from (choice-list.js). The field cuts a long name off, the open list shows all of it. */
+.choice {
+  position: relative;
+  flex: 1 1 100%;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--size-small);
+}
+.choice-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0 0.9rem 0 0.75rem;
+  background: var(--bg-graphite);
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--transition-fast);
+}
+.choice-field span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.choice-field::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid var(--accent-volt);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.choice-field[aria-expanded="true"]::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.choice-field:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: var(--accent-volt);
+}
+.choice-field:focus-visible {
+  outline: 1px solid var(--accent-volt);
+  outline-offset: 2px;
+}
+.choice-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--bg-graphite);
+  border: 1px solid var(--border-active);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+.choice-options[hidden] {
+  display: none;
+}
+.choice.opens-up .choice-options {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.choice-options li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem 0.5rem 2rem;
+  text-wrap: balance;
+  position: relative;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.choice-options li.marked {
+  background: rgba(212, 255, 0, 0.08);
+  color: var(--text-primary);
+}
+.choice-options [aria-selected="true"] {
+  color: var(--accent-volt);
+}
+.choice-options [aria-selected="true"]::before {
+  content: ">";
+  content: ">" / "";
+  position: absolute;
+  left: 0.85rem;
+}
+@media (forced-colors: active) {
+  .choice-options li.marked {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
 .vst-explorer-card {
   margin-top: 1.5rem;
   background: var(--bg-carbon);
@@ -2578,6 +2678,11 @@ select,
 .trial-station-card:hover,
 .interactive-cyber-callout:hover {
   border-color: rgba(212, 255, 0, 0.45);
+}
+
+/* An open list reaches beyond its card. */
+.terminal-card:has(.choice [aria-expanded="true"]) {
+  overflow: visible;
 }
 
 /* Ambient Radial Spotlight on all cards using CSS variables */

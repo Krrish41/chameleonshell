@@ -427,7 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Interactive Hover Listeners via Event Delegation
     document.addEventListener("mouseover", (e) => {
       const interactiveEl = e.target.closest(
-        'a, button, input, textarea, select, [role="button"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
+        'a, button, input, textarea, [role="button"], [role="combobox"], [role="option"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
       );
       if (interactiveEl) {
         cursorRing.classList.add("cursor-hover");
@@ -442,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("mouseout", (e) => {
       const interactiveEl = e.target.closest(
-        'a, button, input, textarea, select, [role="button"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
+        'a, button, input, textarea, [role="button"], [role="combobox"], [role="option"], .quick-chip, .kc-step-btn, .hud-mode-btn, .ticker-toggle-btn, .scenario-pill, .mitre-tech-chip, [data-mode], .nav-link'
       );
       if (interactiveEl) {
         cursorRing.classList.remove("cursor-hover");
