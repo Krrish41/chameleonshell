@@ -392,16 +392,7 @@ header.site-header * {
 }
 .nav-link.active {
   color: var(--accent-volt);
-  font-weight: 600;
-}
-.nav-link.active::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--accent-volt);
+  font-weight: 700;
 }
 
 /* Right Action Cluster */
@@ -1056,12 +1047,14 @@ header.site-header * {
 }
 
 /* ==========================================================================
-   Canonical Minimal Footer (Single Hairline Border)
+   Footer: one line on the same ground as the page
    ========================================================================== */
+main > .section:last-child {
+  border-bottom: 0;
+}
+
 .site-footer {
-  border-top: 1px solid var(--border-hairline);
-  background: var(--bg-carbon);
-  padding: 1.75rem 0;
+  padding: 0.75rem 0;
   position: relative;
   z-index: 10;
 }
@@ -1091,7 +1084,11 @@ header.site-header * {
   transition: color var(--transition-fast);
 }
 .footer-nav a:hover {
-  color: var(--accent-volt);
+  color: var(--text-primary);
+}
+.footer-nav a:focus-visible {
+  outline: 2px solid var(--accent-volt);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
