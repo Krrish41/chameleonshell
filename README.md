@@ -2,11 +2,11 @@
 
 An SSH honeypot that keeps its story straight. One virtual cloud host stands behind every answer, so a file that a visitor writes is there for every other command, over SSH, SFTP and the metadata service. Each command is matched with MITRE ATT&CK techniques, and what is visible on a network becomes a firewall rule.
 
-**Try it:** <https://krrish41.github.io/chameleonshell/lab/>. The whole engine runs in your browser; nothing you type leaves it.
+**Try it:** <https://krrish41.github.io/chameleonshell/>. The whole engine runs in your browser; nothing you type leaves it.
 
 [![A chameleon made of terminal text sits on a branch. Beside it: Looks like a server. Isn't one.](frontend/assets/preview.jpg)](https://krrish41.github.io/chameleonshell/)
 
-[Platform](https://krrish41.github.io/chameleonshell/) | [Live Lab](https://krrish41.github.io/chameleonshell/lab/) | [Architecture](https://krrish41.github.io/chameleonshell/architecture/) | [Benchmarks](https://krrish41.github.io/chameleonshell/benchmarks/) | [Documentation](DOCUMENTATION.md)
+How it works in detail: [Documentation](DOCUMENTATION.md)
 
 ```text
 ubuntu@ip-172-31-18-42:~$ echo '* * * * * root /tmp/.x' > /tmp/job; stat -c '%s %a %U' /tmp/job
