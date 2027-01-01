@@ -4,6 +4,8 @@ An SSH honeypot that keeps its story straight. One virtual cloud host stands beh
 
 **Try it:** <https://krrish41.github.io/chameleonshell/lab/>. The whole engine runs in your browser; nothing you type leaves it.
 
+[![A chameleon made of terminal text sits on a branch. Beside it: Looks like a server. Isn't one.](frontend/assets/preview.jpg)](https://krrish41.github.io/chameleonshell/)
+
 [Platform](https://krrish41.github.io/chameleonshell/) | [Live Lab](https://krrish41.github.io/chameleonshell/lab/) | [Architecture](https://krrish41.github.io/chameleonshell/architecture/) | [Benchmarks](https://krrish41.github.io/chameleonshell/benchmarks/) | [Documentation](DOCUMENTATION.md)
 
 ```text
