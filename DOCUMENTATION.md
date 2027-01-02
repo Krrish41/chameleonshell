@@ -403,4 +403,4 @@ Afterwards run `python -m benchmarks.run --check`. If results change on purpose,
 | [Cowrie](https://github.com/cowrie/cowrie) | BSD | Started by the benchmark as a container |
 | [MITRE ATT&CK](https://attack.mitre.org) | Terms of use of MITRE | Names and numbers of the techniques |
 
-ChameleonShell itself is under the [Apache License 2.0](LICENSE).
+ChameleonShell itself is under the [MIT License](LICENSE).
