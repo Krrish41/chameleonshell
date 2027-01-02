@@ -317,6 +317,20 @@ header.site-header {
   align-items: center;
 }
 
+/* Whoever holds the finger on the animal moves the lens. Without this, a phone marks the whole page as text. */
+.skin-hero,
+header.site-header {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skin-hero input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 header.site-header * {
   white-space: nowrap;
 }
